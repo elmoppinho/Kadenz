@@ -470,6 +470,14 @@ body.pa-open{overflow:hidden}
 .pa-tempo output{min-width:4.8em;text-align:center}
 .pago{flex:none}
 
+/* 2.3 transport controls */
+.pa-sheet{min-height:0;overflow-anchor:none;scroll-behavior:auto!important;-webkit-overflow-scrolling:auto;}
+#ptMeta{display:flex;align-items:center;gap:8px;width:100%;font-size:11px;color:var(--mute);min-height:30px;}
+#ptMeta output{margin-left:auto;font-variant-numeric:tabular-nums;}
+#ptMeta .fchip{white-space:nowrap;min-height:28px;padding:4px 8px;}
+.lyric-mode #ptMeta{grid-column:1/-1;grid-row:3;}
+.lyric-mode .pa-bar>.seg{grid-row:4!important;}
+@media(max-height:700px){.lyric-mode .pa-top{padding-top:4px;padding-bottom:3px}.lyric-mode .pa-now{padding-bottom:3px}.lyric-mode .pa-cur{min-height:54px}.lyric-mode .pa-bar{gap:3px}.lyric-mode .pa-bar .seg button{padding:3px 8px}.lyric-mode .pa-head h2{font-size:18px}}
 /* Lyric player: compact fixed controls, a continuous time-synchronised score. */
 .lyric-mode .pa-now{gap:6px;padding-bottom:7px;grid-template-columns:1.35fr 1fr}.lyric-mode .pa-cur{min-height:76px;padding:8px 12px;border-radius:12px}.lyric-mode .pa-cl b{font-size:35px}.lyric-mode .pa-cur .dg{width:53px}.lyric-mode .pa-nx{border:1px solid var(--line);border-radius:12px;padding:5px;grid-template-columns:1fr auto;align-items:center}.lyric-mode .pa-nx .dg{grid-column:2;grid-row:1/4;width:45px}.lyric-mode .pa-nx b{font-size:24px}.lyric-mode .pa-bt{gap:6px;min-height:8px}.lyric-mode .pa-bt i{width:9px;height:9px;border-width:1px}.lyric-mode .pa-sheet{border-top:1px solid var(--line);padding-bottom:50vh;scroll-behavior:auto}.lp-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:100%;font-size:12px}.lp-controls[hidden]{display:none}.lp-controls output{margin-left:auto;color:var(--mute)}.lyric-mode .pa-bar{gap:6px;padding-top:7px}.lyric-mode .pa-barw{border-top:1px solid var(--line)}.lyric-mode .pa-top{gap:5px}.lp-info{font-size:12px;color:var(--mute);margin:10px 0 12px;line-height:1.4}.lp-row{padding:9px 5px 12px;border-bottom:1px solid var(--line);border-radius:8px;transition:opacity .15s,background .15s;line-height:1.4}.lp-row.active{background:var(--panel)}.lp-row.past{opacity:.52}.lp-label{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.11em;margin:0 0 5px}.lp-line{display:flex;align-items:flex-start;flex-wrap:wrap;column-gap:5px;row-gap:4px}.lp-seg{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;color:var(--ink);border:0;background:transparent;text-align:left;padding:3px 4px 5px;border-radius:6px;cursor:pointer;max-width:100%;white-space:normal}.lp-seg strong{font-size:14px;line-height:1.3;font-weight:650;color:var(--t)}.lp-seg.f-s strong{color:var(--s)}.lp-seg.f-d strong{color:var(--d)}.lp-seg span{font-size:clamp(16px,4.6vw,23px);line-height:1.2}.lp-seg.current{background:var(--bg);box-shadow:inset 0 -2px 0 var(--t)}.lp-seg.current.f-s{box-shadow:inset 0 -2px 0 var(--s)}.lp-seg.current.f-d{box-shadow:inset 0 -2px 0 var(--d)}.lp-seg.current strong{font-weight:800}.lp-seg:focus-visible{outline:2px solid var(--t)}.lp-end{padding:16px 0;color:var(--mute);font-size:13px}.lyric-mode .pa-head h2{font-size:clamp(19px,5vw,27px)} .lyric-mode .pa-bar{display:grid;grid-template-columns:1fr auto;align-items:center}.lyric-mode .pa-bar>[data-act=paplay]{grid-column:1;grid-row:1;justify-self:start}.lyric-mode .pa-tempo{grid-column:2;grid-row:1}.lyric-mode .lp-controls{grid-column:1/-1;grid-row:2}.lyric-mode .pa-bar>.seg{grid-column:1/-1;grid-row:3;justify-self:start}.lyric-mode .pa-bar .iconbtn{width:37px;height:37px}.lyric-mode .pa-bar .fchip{padding:7px 10px;min-height:34px}.lyric-mode .pa-bar .seg button{padding:5px 10px}.lyric-mode .pa-bar .btn{min-height:37px;padding:7px 15px}
 </style>
@@ -482,7 +490,7 @@ body.pa-open{overflow:hidden}
   <div class="pa-sheet" id="paSheet"><div class="wrap" id="paLines"></div></div>
   <div class="pa-barw"><div class="wrap pa-bar">
     <button class="btn" data-act="paplay" data-pid="pa" data-label="Start" aria-pressed="false"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span class="lbl">Start</span></button>
-    <div id="lpControls" class="lp-controls" hidden><button class="fchip" data-act="lprestart">↺ Anfang</button><button class="fchip" data-act="lpauto" aria-pressed="true">Auto-Scroll</button><output id="lpProgress"></output></div>
+    <div id="ptMeta"><button class="fchip" data-act="pamute" aria-pressed="true">Ton an</button><span id="ptStatus" role="status">Bereit</span><span style="opacity:.65">v2.3</span><output id="ptTime">0:00</output></div><div id="lpControls" class="lp-controls" hidden><button class="fchip" data-act="lprestart">↺ Anfang</button><button class="fchip" data-act="lpauto" aria-pressed="true">Auto-Scroll</button><output id="lpProgress"></output></div>
     <div class="pa-tempo" role="group" aria-label="Tempo"><button class="iconbtn" data-act="patempo" data-d="-4" aria-label="Langsamer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><output id="paTempo">80 BPM</output><button class="iconbtn" data-act="patempo" data-d="4" aria-label="Schneller"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
     <div class="seg" role="group" aria-label="Spielweise"><button data-act="feel" data-v="strum" aria-pressed="true">Schlagen</button><button data-act="feel" data-v="ballad" aria-pressed="false">Ballade</button><button data-act="feel" data-v="pick" aria-pressed="false">Zupfen</button></div>
   </div></div>
@@ -1370,7 +1378,7 @@ function play(o) {
 function stop() {
   const was = P.id;
   P.token++; clearInterval(P.timer); P.timer = 0; cancelAnimationFrame(P.raf); P.q = [];
-  hush();
+  try { hush(); } catch(e) {}
   if (P.id) uiPlaying(P.id, false);
   P.id = null;
   $$('.hot').forEach(e => e.classList.remove('hot'));
@@ -1727,13 +1735,14 @@ const PA = { song: null, mode: 0, lines: [], seq: [], steps: [], rendered: 0, cu
 function openPA(id, part) {
   const s = SONGS.find(x => x.id === id); if (!s) return;
   stop(); lastFocus = document.activeElement;
-  PA.song = s; PA.mode = part; LP.data=LYRICS[id]||null; LP.index=0; LP.finished=false;
+  PA.song = s; PA.mode = part; LP.data=LYRICS[id]||null; LP.index=0; LP.finished=false; PT.position=0; PT.last=-1; LP.auto=true;
   $('#paTitle').textContent = s.t;
   $('#paSub').textContent = `${s.a}, ${s.y}${s.dd ? `, Das Ding ${s.dd}` : ''}`;
   $('#paTempo').textContent = S.paTempo + ' BPM';
   $('#pa').hidden = false; document.body.classList.add('pa-open');
   renderSettings();
-  if(LP.data) { S.paTempo=LP.data.bpm; $('#paTempo').textContent=S.paTempo+' BPM'; buildLP(); } else startPA();
+  if(LP.data) { S.paTempo=LP.data.bpm; $('#paTempo').textContent=S.paTempo+' BPM'; buildLP(); } else buildPA();
+  ptButtons();
   const b = $('#pa [data-act=paplay]'); if (b) b.focus({ preventScroll: true });
 }
 function closePA() {
@@ -1746,7 +1755,7 @@ function buildPA() {
   const s = PA.song, list = PA.mode < 0 ? s.parts.map((_, i) => i) : [PA.mode], reps = PA.mode < 0 ? 2 : 1;
   $('#pa').classList.remove('lyric-mode'); $('#lpControls').hidden=true;
   $('#paSub').textContent = `${s.a}${s.y ? ', '+s.y : ''}${s.dd ? ', Das Ding '+s.dd : ''}`;
-  $('#pa [data-act=paplay]').dataset.label='Start';
+  $('#pa [data-act=paplay]').dataset.label='Start'; PT.position=0; PT.last=-1; ptButtons();
   PA.lines = []; PA.seq = [];
   list.forEach(pi => {
     const pt = s.parts[pi];
@@ -1823,43 +1832,44 @@ function paBeat(abs, k) {
   $$('#paBeats i').forEach((d, i) => d.classList.toggle('on', i <= k));
   if (PA.cell) $$('.pbt i', PA.cell).forEach((d, i) => d.classList.toggle('on', i <= k));
 }
-function startPA() {
-  buildPA();
-  play({ id: 'pa', chords: PA.seq.map(x => x.c), fns: PA.seq.map(x => x.f), beats: PA.seq.map(x => x.b), loop: true, follow: false, countIn: 4,
-    tempoRef: () => S.paTempo, feelRef: () => S.feel, onCount: paCount, onStep: paStep, onBeat: paBeat });
-  if (P.id === 'pa') wakeOn();
+function startPA() { if (!PA.seq.length) buildPA(); ptStart(false); }
+function paStopped() {
+  wakeOff(); clearInterval(PT.timer); PT.timer=0; cancelAnimationFrame(PT.raf); PT.raf=0;
+  if (PT.running) { PT.position=ptBeat(); PT.running=false; }
+  ptButtons();
 }
-function paStopped() { wakeOff(); if (LP.data) { cancelAnimationFrame(LP.raf); LP.raf=0; lpButtons(); } if (PA.cell) PA.cell.classList.remove('now'); }
-function wakeOn() { try { if (navigator.wakeLock && !PA.wake) navigator.wakeLock.request('screen').then(w => { PA.wake = w; }).catch(() => {}); } catch (e) {} }
+function wakeOn() { try { if (navigator.wakeLock && !PA.wake) navigator.wakeLock.request('screen').then(w => { if(P.id==='pa') PA.wake=w; else w.release(); }).catch(() => {}); } catch (e) {} }
 function wakeOff() { try { if (PA.wake) PA.wake.release(); } catch (e) {} PA.wake = null; }
 
 
 /* Public-domain lyric score. Uses the same audio scheduler as the chord trainer. */
-const LP={data:null,seq:[],index:0,finished:false,auto:true,raf:0,stepTime:0,stepDur:0,row:-1,cell:null};
+const LP={data:null,seq:[],index:0,finished:false,auto:true,raf:0,row:-1,cell:null};
 function lpButtons(){
   const b=$('#pa [data-act=paplay]'), playing=P.id==='pa';
-  b.dataset.label=LP.finished?'Erneut spielen':LP.index?'Weiter':'Start';
+  b.dataset.label=LP.finished?'Erneut spielen':PT.position>0?'Weiter':'Start';
   b.querySelector('.lbl').textContent=playing?'Pause':b.dataset.label;
   $('#lpControls [data-act=lpauto]').setAttribute('aria-pressed',String(LP.auto));
-  $('#lpProgress').textContent=LP.finished?'Fertig':`${LP.index+1} / ${LP.seq.length} Akkordwechsel`;
+  $('#lpProgress').textContent=LP.finished?'Fertig':`${LP.index+1} / ${LP.seq.length}`; $('#lpControls [data-act=lpauto]').textContent=LP.auto?'Auto-Scroll an':'Auto-Scroll aus';
 }
 function buildLP(){
   const d=LP.data; if(!d)return;
   $('#pa').classList.add('lyric-mode'); $('#lpControls').hidden=false;
   $('#paSub').textContent=`${keyName(d.key)} · ${d.meter}/4 · eigene Übefassung`;
   $('#paParts').innerHTML='<button class="fchip" aria-pressed="true" data-act="lpview">Text + Akkorde</button><button class="fchip" data-act="lpchords">Nur Akkorde · Loop</button>';
-  LP.seq=[]; LP.row=-1; LP.cell=null; let total=0;
+  LP.seq=[]; PT.position=0; PT.last=-1; LP.row=-1; LP.cell=null; let total=0;
   const rows=d.rows.map((r,ri)=>{let offset=0;const items=r.items.map(x=>{const i=LP.seq.length,c=chordOf(d.key,x.f);LP.seq.push({...x,c,row:ri,offset,beat:total});offset+=x.b;total+=x.b;return `<button class="lp-seg f-${FN[x.f].hue}" data-act="lpseek" data-i="${i}"><strong>${esc(disp(c))} <small>${esc(x.f)}</small></strong><span>${esc(x.text)}</span></button>`;}).join('');return `<div class="lp-row" data-row="${ri}" data-beats="${offset}">${r.label?`<p class="lp-label">${esc(r.label)}</p>`:''}<div class="lp-line">${items}</div></div>`;}).join('');
   $('#paLines').innerHTML=`<p class="lp-info">Gemeinfreier Liedtext · ${esc(d.author)}<br>Ausgewählte Strophen · eigene vereinfachte Begleitung · Akkord antippen zum Einstieg.</p>${rows}<p class="lp-end">Ende des Liedes</p>`;
-  $('#paSheet').scrollTop=0; lpMark(LP.index,0); lpButtons();
+  $('#paSheet').scrollTop=0; lpMark(LP.index,0); ptButtons();
 }
 function lpPosition(st,progress){
   if(!LP.auto)return;
   const box=$('#paSheet'), row=$(`.lp-row[data-row="${st.row}"]`);if(!row)return;
   const next=$(`.lp-row[data-row="${st.row+1}"]`)||$('.lp-end');
   const frac=Math.min(1,(st.offset+progress*st.b)/+row.dataset.beats);
-  const start=row.offsetTop-Math.min(45,box.clientHeight*.16), end=next.offsetTop-Math.min(45,box.clientHeight*.16);
-  box.scrollTop=Math.max(0, reduceMotion()?start:start+(end-start)*frac);
+  const inset=Math.min(45,box.clientHeight*.16);
+  const start=Math.max(0,row.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-inset);
+  const end=Math.max(start,next.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-inset);
+  box.scrollTop=start+(end-start)*frac;
 }
 function lpMark(i,progress){
   LP.index=i; const st=LP.seq[i]; if(!st)return;
@@ -1870,10 +1880,93 @@ function lpMark(i,progress){
 }
 function startLP(){
   if(LP.finished){LP.index=0;LP.finished=false;buildLP();}
-  const base=LP.index,seq=LP.seq.slice(base); if(!seq.length)return;
-  play({id:'pa',chords:seq.map(x=>x.c),fns:seq.map(x=>x.f),beats:seq.map(x=>x.b),loop:false,follow:false,meter:LP.data.meter,countIn:LP.data.meter,tempoRef:()=>S.paTempo,feelRef:()=>S.feel,onCount:(k,n)=>{lpButtons();$$('#paBeats i').forEach((e,i)=>e.classList.toggle('on',i<=k));$('#lpProgress').textContent=`Einzählen ${k+1} / ${n}`;},onStep:(abs,idx,dur)=>{lpMark(base+abs,0);LP.stepTime=A.ctx.currentTime;LP.stepDur=dur;},onBeat:(abs,k)=>{$$('#paBeats i').forEach((e,i)=>e.classList.toggle('on',i<=k));}});
-  if(P.id!=='pa')return; wakeOn();lpButtons();LP.stepDur=0;
-  const tick=()=>{if(P.id!=='pa'||!LP.data)return;if(LP.stepDur){const f=Math.max(0,Math.min(1,(A.ctx.currentTime-LP.stepTime)/LP.stepDur));lpPosition(LP.seq[LP.index],f);if(f>=1&&LP.index===LP.seq.length-1){LP.finished=true;lpButtons();}}LP.raf=requestAnimationFrame(tick);};LP.raf=requestAnimationFrame(tick);
+  ptStart(true);
+}
+
+/* Play-along transport: monotonic wall-clock beats, independent of Web Audio.
+   Audio is an optional, short-lookahead follower of the transport. */
+const PT={running:false,position:0,anchor:0,bpm:90,seq:[],starts:[],total:0,last:-1,beatLast:-1,lyrics:false,muted:false,audioCursor:0,audioReady:false,timer:0,raf:0};
+function ptBeat(now=performance.now()) { return PT.position+(PT.running?Math.max(0,now-PT.anchor)*PT.bpm/60000:0); }
+function ptLocate(beat){
+  const cycle=PT.lyrics?0:Math.floor(beat/PT.total), local=Math.min(PT.total-1e-8,Math.max(0,beat-cycle*PT.total));
+  let i=0; while(i+1<PT.starts.length && PT.starts[i+1]<=local) i++;
+  return {i,abs:cycle*PT.seq.length+i,offset:local-PT.starts[i],start:cycle*PT.total+PT.starts[i]};
+}
+function ptButtons(){
+  const b=$('#pa [data-act=paplay]'),on=P.id==='pa';
+  b.dataset.label=LP.data&&LP.finished?'Erneut spielen':PT.position>0?'Weiter':'Start';
+  b.querySelector('.lbl').textContent=on?'Pause':b.dataset.label;
+  b.querySelector('.pi').innerHTML=on?'<path d="M7 5h4v14H7zM14 5h4v14h-4z" fill="currentColor"/>':PLAY;
+  b.setAttribute('aria-pressed',String(on));
+  const m=$('[data-act=pamute]'); m.textContent=PT.muted?'Ton aus':'Ton an';m.setAttribute('aria-pressed',String(!PT.muted));
+  if(LP.data)lpButtons();
+  if(!on){const sec=Math.floor(PT.position*60/S.paTempo);$('#ptTime').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;} ptStatus();
+}
+function ptStatus(){
+  const e=$('#ptStatus'); if(!e)return;
+  const on=P.id==='pa';
+  const text=(on?'Läuft':LP.data&&LP.finished?'Beendet':PT.position>0?'Pausiert':'Bereit')+' · '+(PT.muted?'lautlos':!on?'Ton an':A.ctx&&A.ctx.state==='running'&&PT.audioReady?'Ton an':(LP.data?'Ton blockiert – Text läuft weiter':'Ton blockiert – Akkorde laufen weiter')); if(e.textContent!==text)e.textContent=text;
+}
+function ptAudioInit(){
+  PT.audioReady=false;if(PT.muted)return;
+  try { PT.audioReady=audioInit(); if(PT.audioReady)unlockAudio(); } catch(e){PT.audioReady=false;}
+}
+function ptAudio(now,beat){
+  if(PT.muted||!PT.audioReady||!A.ctx||A.ctx.state!=='running'){PT.audioCursor=beat;return;}
+  // Skip old events after suspension; never replay a backlog.
+  const spb=60/PT.bpm, horizon=beat+.10/spb;
+  let from=Math.max(PT.audioCursor,beat-.10/spb), loc=ptLocate(from), start=loc.start;
+  const feel=FEELS[S.feel]||FEELS.strum;
+  try {
+    while(start<=horizon && (!PT.lyrics||start<PT.total)){
+      const st=PT.seq[loc.i], meter=PT.lyrics?LP.data.meter:Math.max(st.b,4), v=voicing(st.c);
+      for(let off=0;off<st.b;off+=meter)for(const e of feel){
+        const at=start+off+e.b;
+        if(e.b>=meter||off+e.b>=st.b||at<from-1e-7||at>=horizon)continue;
+        const t=A.ctx.currentTime+Math.max(.008,(at-beat)*spb);
+        if(e.k==='pick')pickNote(v,e.n,t,e.v);else strum(v,t,e.k,e.v);
+      }
+      start+=st.b;loc={i:(loc.i+1)%PT.seq.length};
+    }
+    PT.audioCursor=horizon;
+  }catch(e){PT.audioReady=false;try{hush();}catch(_){};}
+}
+function ptRender(){
+  if(!PT.running||P.id!=='pa')return;
+  const now=performance.now(), beat=ptBeat(now);
+  if(PT.lyrics&&beat>=PT.total){
+    LP.finished=true; lpPosition(PT.seq[PT.seq.length-1],1); stop(); PT.position=PT.total; ptButtons();return;
+  }
+  const l=ptLocate(beat),st=PT.seq[l.i],k=Math.floor(l.offset);
+  if(l.abs!==PT.last){
+    PT.last=l.abs;PT.beatLast=-1;
+    if(PT.lyrics)lpMark(l.i,l.offset/st.b);else paStep(l.abs);
+  }
+  if(k!==PT.beatLast){PT.beatLast=k;paBeat(l.abs,k);}
+  if(PT.lyrics)lpPosition(st,l.offset/st.b);
+  else if(PA.cell){const pr=PA.cell.querySelector('.ppr');pr.style.transition='none';pr.style.width=(100*l.offset/st.b)+'%';}
+  $('#ptTime').textContent=`${Math.floor(beat*60/PT.bpm/60)}:${String(Math.floor(beat*60/PT.bpm)%60).padStart(2,'0')}`;
+  ptStatus();
+}
+function ptStart(lyrics){
+  const position=PT.position; stop(); PT.lyrics=lyrics;PT.seq=lyrics?LP.seq:PA.seq;
+  if(!PT.seq.length)return;
+  PT.total=0;PT.starts=PT.seq.map(x=>{const b=PT.total;PT.total+=x.b;return b;});
+  PT.position=lyrics?Math.min(position,PT.total-1e-7):position;
+  PT.bpm=S.paTempo;PT.last=-1;PT.beatLast=-1;PT.audioCursor=PT.position;
+  ptAudioInit();PT.anchor=performance.now();PT.running=true;P.id='pa';P.last=null;uiPlaying('pa',true);ptButtons();wakeOn();
+  const frame=()=>{if(!PT.running)return;ptRender();if(PT.running)PT.raf=requestAnimationFrame(frame);};
+  const tick=()=>{if(!PT.running)return;ptAudio(performance.now(),ptBeat());};
+  ptRender();tick();if(PT.running){PT.raf=requestAnimationFrame(frame);PT.timer=setInterval(tick,35);}
+}
+function ptTempo(){
+  if(!PT.running)return;
+  PT.position=ptBeat(); PT.anchor=performance.now();PT.bpm=S.paTempo;PT.audioCursor=PT.position;
+  try{hush();}catch(e){}
+}
+function ptMute(){
+  PT.muted=!PT.muted;try{hush();if(PT.muted&&UNL.tag)UNL.tag.pause();}catch(e){};
+  if(!PT.muted&&PT.running){ptAudioInit();PT.audioCursor=ptBeat();}ptButtons();
 }
 
 /* ---------- Quiz ---------- */
@@ -2210,13 +2303,14 @@ document.addEventListener('click', e => {
     case 'pa': openPA(d.song, +d.part); break;
     case 'paclose': closePA(); break;
     case 'paplay': if(LP.data) { if(P.id==='pa') stop(); else startLP(); } else if (P.id === 'pa') stop(); else startPA(); break;
-    case 'lprestart': stop(); LP.index=0; LP.finished=false; buildLP(); break;
+    case 'lprestart': {const active=P.id==='pa'; stop(); LP.index=0; LP.finished=false; PT.position=0; buildLP(); if(active)startLP(); break;}
+    case 'pamute': ptMute(); break;
     case 'lpauto': LP.auto=!LP.auto; lpButtons(); break;
-    case 'lpseek': if(!LP.data) break; { const active=P.id==='pa'; stop(); LP.index=+d.i; LP.finished=false; lpMark(LP.index,0); lpButtons(); if(active) startLP(); } break;
-    case 'papart': PA.mode = +d.p; stop(); startPA(); break;
+    case 'lpseek': if(!LP.data) break; { const active=P.id==='pa'; stop(); LP.index=+d.i; LP.finished=false; PT.position=LP.seq[LP.index].beat; lpMark(LP.index,0); ptButtons(); if(active) startLP(); } break;
+    case 'papart': {const active=P.id==='pa'; PA.mode=+d.p;stop();buildPA();if(active)startPA();break;}
     case 'lpview': stop(); LP.data=LYRICS[PA.song.id]||null; LP.index=0; LP.finished=false; buildLP(); break;
-    case 'lpchords': stop(); LP.data=null; LP.finished=false; $('#pa').classList.remove('lyric-mode'); $('#lpControls').hidden=true; startPA(); break;
-    case 'patempo': S.paTempo = Math.max(50, Math.min(160, S.paTempo + +d.d)); save(); $('#paTempo').textContent = S.paTempo + ' BPM'; break;
+    case 'lpchords': stop(); LP.data=null; LP.finished=false; $('#pa').classList.remove('lyric-mode'); $('#lpControls').hidden=true; buildPA(); break;
+    case 'patempo': S.paTempo = Math.max(50, Math.min(160, S.paTempo + +d.d)); save(); $('#paTempo').textContent = S.paTempo + ' BPM'; ptTempo(); break;
     case 'sfilter': SF.f = d.f; renderSongs(); break;
     case 'sreset': Object.assign(SF,{f:'all',q:'',key:'all',sort:'source'}); renderSongs(); break;
     case 'bslot': B.at = +d.i; renderBuilder(); break;
@@ -2243,7 +2337,7 @@ $('#ssearch').addEventListener('input', e => { SF.q = e.target.value; renderSong
 $('#skey').addEventListener('change',e=>{SF.key=e.target.value;renderSongs();});
 $('#ssort').addEventListener('change',e=>{SF.sort=e.target.value;renderSongs();});
 document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); if (UNL.tag && !UNL.tag.paused) { try { UNL.tag.pause(); } catch (e) {} } } });
-['touchend', 'mouseup', 'pointerup', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
+['touchend', 'mouseup', 'pointerup', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => {if($('#pa').hidden || !PT.muted)unlockAudio();}, { capture: true, passive: true }));
 
 /* ---------- start ---------- */
 function start(data) {
