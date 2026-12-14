@@ -1,0 +1,78 @@
+# Kadenz 2.0 – Akkordtrainer
+
+Gitarren-App zum Lernen von Tonika, Subdominante und Dominante, mit Beispielsongs aus den Liederbüchern Das Ding 1 bis 4 (Edition DUX). Sie läuft im Browser und lässt sich als Web-App auf dem Handy installieren. Danach funktioniert sie auch offline.
+
+## Was drin ist
+
+- **Lernen:** S–T–D und Sp–Tp–Dp in einem gemeinsamen Raster mit sechs Griffbildern; drehbarer Quintenzirkel, Parallelen und Schlüsse.
+- **Karten:** 12 Karten pro Dur-Tonart (6 Akkordnamen, 6 Gitarrengriffe), 144 insgesamt. Links wischen = weiter, rechts = zurück. Im Modus Vervollständigen die passende Antwort auswählen; Fehler kehren nach bis zu drei weiteren Karten wieder. Lernstand und Runden bleiben lokal gespeichert.
+- **Zirkel:** Quintenreise mit 6, 12 oder 23 Lücken auf beiden Ringen und danach zwölf Aufgaben zur ausgewählten Akkordfamilie. Fehler werden erneut geübt.
+- **Design:** Nachtmodus standardmäßig aktiv, helles Design oder Systemmodus in den Einstellungen.
+- **Tonarten:** alle Akkorde einer Tonart mit Griffbildern und Kapo-Tipp.
+- **Loops:** typische Akkordfolgen mit passenden Songs.
+- **Songs:** Songs aus Das Ding 1–4 und aktuelle Hits, mit Mitspiel-Ansicht (Einzählen, live mitlaufende Akkorde).
+- **Quiz:** zehn Fragen mit Ton, auch Gehörbildung.
+
+## Dateien
+
+| Datei | Zweck |
+|---|---|
+| `index.html` | die komplette App |
+| `manifest.webmanifest` | Name, Farben und Icons für die Installation |
+| `sw.js` | Service Worker: speichert alles für die Offline-Nutzung |
+| `icons/` | App-Icons und Favicon |
+| `fonts/` | die Schrift Jost, lokal eingebunden, mit Lizenz |
+| `.nojekyll` | sorgt dafür, dass GitHub Pages die Dateien unverändert ausliefert |
+
+## Auf GitHub Pages veröffentlichen
+
+1. Auf github.com ein neues Repository anlegen, zum Beispiel `kadenz`. Mit einem kostenlosen Konto muss es öffentlich sein, damit GitHub Pages funktioniert.
+2. Alle Dateien aus diesem Ordner hochladen: im Repository **Add file → Upload files**, die Ordner `icons` und `fonts` einfach mit hineinziehen, dann **Commit changes**. Oder mit Git:
+
+   ```bash
+   git init
+   git add .
+   git commit -m "Kadenz Akkordtrainer"
+   git branch -M main
+   git remote add origin https://github.com/DEIN-NAME/kadenz.git
+   git push -u origin main
+   ```
+
+3. Im Repository **Settings → Pages** öffnen. Unter **Build and deployment** bei **Source** „Deploy from a branch“ wählen, Branch `main`, Ordner `/ (root)`, dann **Save**.
+4. Nach ein bis zwei Minuten läuft die App unter `https://DEIN-NAME.github.io/kadenz/`.
+
+## Als App installieren
+
+- **iPhone und iPad (Safari):** Seite öffnen, auf das Teilen-Symbol tippen, dann „Zum Home-Bildschirm“.
+- **Android (Chrome):** Menü ⋮ öffnen, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.
+- **Computer (Chrome oder Edge):** auf das Installieren-Symbol rechts in der Adressleiste klicken.
+
+## Offline nutzen
+
+Öffne die App einmal mit Internet und warte, bis sie geladen ist. Ab dann hat der Service Worker alle Dateien gespeichert, und Kadenz startet auch im Flugmodus. Der Gitarrenklang wird direkt im Gerät erzeugt und braucht kein Internet. Nur die Links zu den Akkordquellen brauchen eine Verbindung.
+
+Auf dem iPhone spielt die App auch, wenn der Stummschalter an ist. Hörst du nichts, dreh die Lautstärke hoch und tipp in den Einstellungen auf „Ton testen“.
+
+## Updates
+
+Wenn du eine Datei änderst, erhöhe in `sw.js` die Zeile `const VERSION = 'kadenz-v2';`, zum Beispiel auf `kadenz-v3`. Beim nächsten Start mit Internet lädt die App die neuen Dateien. Falls du die Änderung nicht gleich siehst, schließ die App einmal ganz und öffne sie neu.
+
+## Lokal testen
+
+Service Worker laufen nur über `https://` oder `localhost`, nicht per Doppelklick auf die Datei. Im Ordner der App:
+
+```bash
+python3 -m http.server 8000
+```
+
+Dann im Browser `http://localhost:8000` öffnen.
+
+## Quellen und Lizenzen
+
+- **Schrift:** Jost von The Jost Project Authors, SIL Open Font License 1.1, siehe `fonts/OFL.txt`.
+- **Songs:** Titel und Akkordfolgen aus den Liederbüchern Das Ding (D 66), Das Ding 2 (D 77), Das Ding 3 (D 88) und Das Ding 4 (D 99), Edition DUX. Die App enthält keine Liedtexte, die stehen in deinem Buch. Die Akkordquellen sind in der App bei jedem Song verlinkt.
+- **App-Code:** Für den Code ist noch keine Lizenz festgelegt. Wenn du das Repository mit anderen teilen willst, kannst du auf GitHub eine hinzufügen.
+
+## Update von Version 1
+
+Ersetze die Dateien im bisherigen Repository, ohne die URL oder den Repository-Namen zu ändern. Die bisherige lokale Einstellung `kadenz:v1` wird weiterhin verwendet. Der neue Lernstand liegt separat unter `kadenz:study:v2`. Nach dem Update die App einmal vollständig schließen und mit Internet erneut öffnen. Die Lernrunden sind lokal, nicht zwischen Geräten synchronisiert. Die Grifferkennung prüft die Auswahl des passenden Diagramms, nicht das tatsächliche Gitarrenspiel per Mikrofon.
