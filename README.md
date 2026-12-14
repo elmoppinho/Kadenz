@@ -94,3 +94,8 @@ Vereinfachte Akkord-Übefassungen ohne Liedtexte. Bearbeitungen nach [Wikibooks,
 Die bisherige Audio-Uhr wurde im Mitspielmodus durch einen unabhängigen, monotonen Taktgeber ersetzt. Text, Akkordwechsel und Griffbilder laufen auch bei blockierter oder fehlender Web-Audio-Ausgabe. Der Ton folgt diesem Taktgeber. Der Start erfolgt unmittelbar ohne Einzählen. Pause/Fortsetzen erhält die genaue Taktposition; Tempoänderungen wirken sofort. Ton an/aus, Auto-Scroll an/aus, Fortschritt, Liedposition und Wiedergabestatus sind direkt sichtbar. Die reine Akkordansicht nutzt denselben Taktgeber; Öffnen der Ansicht startet noch keine Wiedergabe. Die Anzeige v2.3 dient zur Kontrolle des Cache-Updates. Bei Verlassen der App wird die Wiedergabe pausiert.
 
 Update: Alle Dateien im bisherigen Repository ersetzen. App vollständig schließen und bei bestehender Internetverbindung erneut öffnen, ggf. ein zweites Mal. Die Anzeige v2.3 im Mitspielmodus bestätigt die neue Version. Keine Websitedaten löschen; lokale Lernstände bleiben im bestehenden Speicher.
+
+
+## Version 2.4 – getrennte Mitspiel-Bedienung
+
+Der scrollende Text-/Akkordbereich hat keine Außenpolsterung mehr, die ihn über die Bedienelemente schieben könnte. Der zusätzliche Scrollraum liegt im Inhalt. Play/Pause und Tempo befinden sich in einer eigenen festen unteren Leiste. Spielweise, Neustart und Auto-Scroll sind in den Mitspiel-Einstellungen erreichbar. Die App-Navigation ist während des Mitspielens ausgeblendet und deaktiviert; das X oben schließt die Ansicht. Textstellen können bei pausierter Wiedergabe als Einstieg ausgewählt werden, nicht versehentlich während des Spielens. Der Cache ist auf v2.4 aktualisiert; bestehende Speicherstände bleiben unverändert.

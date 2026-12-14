@@ -489,10 +489,12 @@ body.pa-open{overflow:hidden}
   <div class="wrap pa-now" id="paNow"></div>
   <div class="pa-sheet" id="paSheet"><div class="wrap" id="paLines"></div></div>
   <div class="pa-barw"><div class="wrap pa-bar">
-    <button class="btn" data-act="paplay" data-pid="pa" data-label="Start" aria-pressed="false"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span class="lbl">Start</span></button>
-    <div id="ptMeta"><button class="fchip" data-act="pamute" aria-pressed="true">Ton an</button><span id="ptStatus" role="status">Bereit</span><span style="opacity:.65">v2.3</span><output id="ptTime">0:00</output></div><div id="lpControls" class="lp-controls" hidden><button class="fchip" data-act="lprestart">↺ Anfang</button><button class="fchip" data-act="lpauto" aria-pressed="true">Auto-Scroll</button><output id="lpProgress"></output></div>
-    <div class="pa-tempo" role="group" aria-label="Tempo"><button class="iconbtn" data-act="patempo" data-d="-4" aria-label="Langsamer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><output id="paTempo">80 BPM</output><button class="iconbtn" data-act="patempo" data-d="4" aria-label="Schneller"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
-    <div class="seg" role="group" aria-label="Spielweise"><button data-act="feel" data-v="strum" aria-pressed="true">Schlagen</button><button data-act="feel" data-v="ballad" aria-pressed="false">Ballade</button><button data-act="feel" data-v="pick" aria-pressed="false">Zupfen</button></div>
+    <details class="pa-options" id="paOptions">
+      <summary>Mitspiel-Einstellungen</summary>
+      <div class="pa-option-body"><div id="lpControls" class="lp-controls" hidden><button class="fchip" data-act="lprestart">↺ Anfang</button><button class="fchip" data-act="lpauto" aria-pressed="true">Auto-Scroll</button><output id="lpProgress"></output></div><div class="seg" role="group" aria-label="Spielweise"><button data-act="feel" data-v="strum" aria-pressed="true">Schlagen</button><button data-act="feel" data-v="ballad" aria-pressed="false">Ballade</button><button data-act="feel" data-v="pick" aria-pressed="false">Zupfen</button></div></div>
+    </details>
+    <div id="ptMeta"><button class="fchip" data-act="pamute" aria-pressed="true">Ton an</button><span id="ptStatus" role="status">Bereit</span><span style="opacity:.65">v2.4</span><output id="ptTime">0:00</output></div>
+    <div class="pa-transport"><button class="btn" data-act="paplay" data-pid="pa" data-label="Start" aria-pressed="false"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span class="lbl">Start</span></button><div class="pa-tempo" role="group" aria-label="Tempo"><button class="iconbtn" data-act="patempo" data-d="-4" aria-label="Langsamer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><output id="paTempo">80 BPM</output><button class="iconbtn" data-act="patempo" data-d="4" aria-label="Schneller"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
   </div></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -507,6 +509,57 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 
 :root{--finger-ink:light-dark(#fff,#151820)}
 :root[data-theme=light] .ck.on-t,:root[data-theme=light] .ck.on-d{fill:#fff}
+
+/* 2.4: independent, non-overlapping player regions. In particular the trailing
+   scroll spacer belongs INSIDE the score, not to the grid scroll container. */
+html.pa-open,body.pa-open{overflow:hidden;overscroll-behavior:none}
+body.pa-open>.top,body.pa-open>#main,body.pa-open>.nav{visibility:hidden;pointer-events:none}
+#pa{position:fixed;inset:0;z-index:100;isolation:isolate;overflow:hidden;
+  height:100%;height:100dvh;max-height:100%;box-sizing:border-box;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;
+  background:#111319;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top)}
+#pa>.pa-top,#pa>.pa-now,#pa>.pa-barw{position:relative;z-index:2;background:var(--bg);min-width:0;min-height:0;overflow:hidden}
+#pa>.pa-top{padding-top:6px;padding-bottom:5px;gap:4px}
+#pa .pa-head{align-items:center;gap:8px}
+#pa .pa-head>div{flex:1;overflow:hidden}
+#pa .pa-head h2{font-size:clamp(18px,5vw,25px);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#pa .pa-head .sm{font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pa .pa-head .iconbtn{width:44px;height:44px}
+#pa .pa-parts{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:5px;padding:2px 0;overscroll-behavior-x:contain}
+#pa .pa-parts:empty{display:none}
+#pa .pa-parts .fchip{flex:none;white-space:nowrap;min-height:36px;font-size:12px;padding:5px 10px}
+#pa>.pa-now{gap:5px;padding-bottom:6px;grid-template-columns:1.35fr 1fr;align-items:stretch}
+#pa .pa-cur{min-height:0;padding:7px 10px;border-radius:12px;gap:5px}
+#pa .pa-cl{gap:1px}#pa .pa-cl b,#pa .pa-cl b.lg{font-size:clamp(23px,8vw,36px)}
+#pa .pa-cl span{font-size:11px;line-height:1.12;overflow-wrap:anywhere}
+#pa .pa-cl .ic{width:18px;height:18px}
+#pa .pa-cur .dg{width:55px;max-width:100%;height:auto}
+#pa .pa-nx{border:1px solid var(--line);border-radius:12px;padding:5px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;justify-items:center;gap:1px 5px}
+#pa .pa-nx b{font-size:25px}#pa .pa-nx .sm{font-size:11px}
+#pa .pa-nx .dg{grid-column:2;grid-row:1/4;width:47px;height:auto;margin:0}
+#pa .pa-bt{gap:5px;min-height:8px}#pa .pa-bt i{width:9px;height:9px;border-width:1px}
+#pa>.pa-sheet{position:relative;z-index:0;isolation:isolate;min-height:0;min-width:0;max-height:100%;height:auto;padding:0!important;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;clip-path:inset(0);border-top:1px solid var(--line);scroll-padding-top:0;}
+#paLines{padding-bottom:50vh;padding-bottom:50dvh}
+#pa>.pa-barw{border-top:1px solid var(--line)}
+#pa .pa-bar{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding-top:5px;padding-bottom:calc(8px + env(safe-area-inset-bottom));}
+#pa .pa-options{font-size:12px;color:var(--mute);min-width:0}
+#pa .pa-options summary{cursor:pointer;min-height:32px;line-height:32px;touch-action:manipulation;user-select:none;}
+#pa .pa-option-body{display:grid;gap:6px;max-height:24vh;max-height:24dvh;overflow-y:auto;overscroll-behavior:contain;padding:2px 0 5px}
+#pa .pa-option-body .seg{justify-self:start;max-width:100%}#pa .pa-option-body .seg button{min-height:38px;padding:4px 10px}
+#pa #lpControls{gap:5px}#pa #lpControls .fchip{min-height:40px}
+#pa #ptMeta{display:flex;flex-wrap:nowrap;gap:6px;min-height:36px;font-size:11px;line-height:1.2}
+#pa #ptMeta .fchip{min-height:36px;flex:none}#pa #ptStatus{flex:1;overflow-wrap:anywhere}#pa #ptTime{flex:none;margin-left:0}
+#pa .pa-transport{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px}
+#pa .pa-transport>[data-act=paplay]{justify-self:stretch;width:100%;min-height:52px;justify-content:center;text-align:center;padding:5px 8px;font-size:16px;line-height:1.1;touch-action:manipulation}
+#pa .pa-tempo{gap:3px;font-size:13px;white-space:nowrap}#pa .pa-tempo .iconbtn{width:44px;height:44px}#pa .pa-tempo output{min-width:64px}
+@media(max-width:350px){#pa .pa-transport{gap:5px}#pa .pa-tempo .iconbtn{width:39px}#pa .pa-tempo output{min-width:55px}#pa .pa-transport>[data-act=paplay]{font-size:14px}}
+@media(max-height:500px){#pa>.pa-top{padding-top:2px;padding-bottom:2px}#pa .pa-head h2{font-size:17px;-webkit-line-clamp:1}#pa .pa-parts .fchip{min-height:29px}#pa .pa-cur .dg{width:38px}#pa .pa-nx .dg{width:36px}#pa .pa-cur{padding:3px 7px}#pa .pa-cl b,#pa .pa-cl b.lg{font-size:23px}#pa .pa-cl .ic{display:none}#pa .pa-options summary{min-height:25px;line-height:25px}#pa .pa-option-body{max-height:14vh}#pa .pa-bar{gap:2px;padding-top:2px}#pa .pa-transport,#pa .pa-transport>[data-act=paplay]{min-height:44px}}
+/* Safari versions before light-dark() support need real, opaque color values. */
+@supports not (color:light-dark(#fff,#000)){
+:root,:root[data-theme=dark]{--bg:#111319;--panel:#191c25;--panel2:#262b36;--ink:#edf0f7;--mute:#a0a9ba;--line:#303541;--accent:#a7b3ff;--t:#859aff;--s:#e9bd73;--d:#f18b95;--tt:#252d49;--st:#352e24;--dt:#39262e;--finger-ink:#151820}
+:root[data-theme=light]{--bg:#f8f9fc;--panel:#fff;--panel2:#e8ebf1;--ink:#202636;--mute:#616c7d;--line:#dce1ea;--accent:#4a58ad;--t:#4566c5;--s:#b87916;--d:#bb4b59;--tt:#e8edff;--st:#f8eedb;--dt:#f8e6e9;--finger-ink:#fff}
+@media(prefers-color-scheme:light){:root:not([data-theme]),:root[data-theme=system]{--bg:#f8f9fc;--panel:#fff;--panel2:#e8ebf1;--ink:#202636;--mute:#616c7d;--line:#dce1ea;--accent:#4a58ad;--t:#4566c5;--s:#b87916;--d:#bb4b59;--tt:#e8edff;--st:#f8eedb;--dt:#f8e6e9;--finger-ink:#fff}}
+}
 </style>
 <script>
 (() => {
@@ -1739,7 +1792,8 @@ function openPA(id, part) {
   $('#paTitle').textContent = s.t;
   $('#paSub').textContent = `${s.a}, ${s.y}${s.dd ? `, Das Ding ${s.dd}` : ''}`;
   $('#paTempo').textContent = S.paTempo + ' BPM';
-  $('#pa').hidden = false; document.body.classList.add('pa-open');
+  $('#pa').hidden = false; document.body.classList.add('pa-open'); document.documentElement.classList.add('pa-open');
+  $('#paOptions').open=false; $$('.top,#main,.nav').forEach(e=>e.inert=true);
   renderSettings();
   if(LP.data) { S.paTempo=LP.data.bpm; $('#paTempo').textContent=S.paTempo+' BPM'; buildLP(); } else buildPA();
   ptButtons();
@@ -1748,7 +1802,8 @@ function openPA(id, part) {
 function closePA() {
   if ($('#pa').hidden) return;
   stop(); wakeOff(); cancelAnimationFrame(LP.raf); LP.data=null;
-  $('#pa').hidden = true; document.body.classList.remove('pa-open');
+  $('#pa').hidden = true; document.body.classList.remove('pa-open'); document.documentElement.classList.remove('pa-open');
+  $$('.top,#main,.nav').forEach(e=>e.inert=false);
   if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
 function buildPA() {
@@ -1846,7 +1901,7 @@ function wakeOff() { try { if (PA.wake) PA.wake.release(); } catch (e) {} PA.wak
 const LP={data:null,seq:[],index:0,finished:false,auto:true,raf:0,row:-1,cell:null};
 function lpButtons(){
   const b=$('#pa [data-act=paplay]'), playing=P.id==='pa';
-  b.dataset.label=LP.finished?'Erneut spielen':PT.position>0?'Weiter':'Start';
+  b.dataset.label=LP.finished?'Erneut spielen':PT.position>0?'Fortsetzen':'Start';
   b.querySelector('.lbl').textContent=playing?'Pause':b.dataset.label;
   $('#lpControls [data-act=lpauto]').setAttribute('aria-pressed',String(LP.auto));
   $('#lpProgress').textContent=LP.finished?'Fertig':`${LP.index+1} / ${LP.seq.length}`; $('#lpControls [data-act=lpauto]').textContent=LP.auto?'Auto-Scroll an':'Auto-Scroll aus';
@@ -1858,7 +1913,7 @@ function buildLP(){
   $('#paParts').innerHTML='<button class="fchip" aria-pressed="true" data-act="lpview">Text + Akkorde</button><button class="fchip" data-act="lpchords">Nur Akkorde · Loop</button>';
   LP.seq=[]; PT.position=0; PT.last=-1; LP.row=-1; LP.cell=null; let total=0;
   const rows=d.rows.map((r,ri)=>{let offset=0;const items=r.items.map(x=>{const i=LP.seq.length,c=chordOf(d.key,x.f);LP.seq.push({...x,c,row:ri,offset,beat:total});offset+=x.b;total+=x.b;return `<button class="lp-seg f-${FN[x.f].hue}" data-act="lpseek" data-i="${i}"><strong>${esc(disp(c))} <small>${esc(x.f)}</small></strong><span>${esc(x.text)}</span></button>`;}).join('');return `<div class="lp-row" data-row="${ri}" data-beats="${offset}">${r.label?`<p class="lp-label">${esc(r.label)}</p>`:''}<div class="lp-line">${items}</div></div>`;}).join('');
-  $('#paLines').innerHTML=`<p class="lp-info">Gemeinfreier Liedtext · ${esc(d.author)}<br>Ausgewählte Strophen · eigene vereinfachte Begleitung · Akkord antippen zum Einstieg.</p>${rows}<p class="lp-end">Ende des Liedes</p>`;
+  $('#paLines').innerHTML=`<p class="lp-info">Gemeinfreier Liedtext · ${esc(d.author)}<br>Ausgewählte Strophen · eigene vereinfachte Begleitung · Bei Pause Akkord antippen zum Einstieg.</p>${rows}<p class="lp-end">Ende des Liedes</p>`;
   $('#paSheet').scrollTop=0; lpMark(LP.index,0); ptButtons();
 }
 function lpPosition(st,progress){
@@ -1894,7 +1949,7 @@ function ptLocate(beat){
 }
 function ptButtons(){
   const b=$('#pa [data-act=paplay]'),on=P.id==='pa';
-  b.dataset.label=LP.data&&LP.finished?'Erneut spielen':PT.position>0?'Weiter':'Start';
+  b.dataset.label=LP.data&&LP.finished?'Erneut spielen':PT.position>0?'Fortsetzen':'Start';
   b.querySelector('.lbl').textContent=on?'Pause':b.dataset.label;
   b.querySelector('.pi').innerHTML=on?'<path d="M7 5h4v14H7zM14 5h4v14h-4z" fill="currentColor"/>':PLAY;
   b.setAttribute('aria-pressed',String(on));
@@ -2270,6 +2325,7 @@ function go(tab, fromHash) {
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
+  if (!$('#pa').hidden && !$('#pa').contains(el)) { e.preventDefault(); return; }
   const d = el.dataset;
   switch (d.act) {
     case 'tab': closeSheets(); go(d.tab); break;
@@ -2306,9 +2362,9 @@ document.addEventListener('click', e => {
     case 'lprestart': {const active=P.id==='pa'; stop(); LP.index=0; LP.finished=false; PT.position=0; buildLP(); if(active)startLP(); break;}
     case 'pamute': ptMute(); break;
     case 'lpauto': LP.auto=!LP.auto; lpButtons(); break;
-    case 'lpseek': if(!LP.data) break; { const active=P.id==='pa'; stop(); LP.index=+d.i; LP.finished=false; PT.position=LP.seq[LP.index].beat; lpMark(LP.index,0); ptButtons(); if(active) startLP(); } break;
+    case 'lpseek': if(!LP.data || PT.running) break; { const active=P.id==='pa'; stop(); LP.index=+d.i; LP.finished=false; PT.position=LP.seq[LP.index].beat; lpMark(LP.index,0); ptButtons(); if(active) startLP(); } break;
     case 'papart': {const active=P.id==='pa'; PA.mode=+d.p;stop();buildPA();if(active)startPA();break;}
-    case 'lpview': stop(); LP.data=LYRICS[PA.song.id]||null; LP.index=0; LP.finished=false; buildLP(); break;
+    case 'lpview': if(LP.data) break; stop(); LP.data=LYRICS[PA.song.id]||null; LP.index=0; LP.finished=false; buildLP(); break;
     case 'lpchords': stop(); LP.data=null; LP.finished=false; $('#pa').classList.remove('lyric-mode'); $('#lpControls').hidden=true; buildPA(); break;
     case 'patempo': S.paTempo = Math.max(50, Math.min(160, S.paTempo + +d.d)); save(); $('#paTempo').textContent = S.paTempo + ' BPM'; ptTempo(); break;
     case 'sfilter': SF.f = d.f; renderSongs(); break;
