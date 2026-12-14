@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Kadenz Akkordtrainer",
   "short_name": "Kadenz",
-  "description": "Akkordfamilien, Gitarrengriffe, Karteikarten mit Wiedervorlage und Quintenzirkel-Spiel.",
+  "description": "Akkordfamilien, Gitarrengriffe, Karteikarten, Quintenzirkel-Spiel und Liedtexte mit synchronem Auto-Scroll.",
   "lang": "de",
   "dir": "ltr",
   "start_url": "./",

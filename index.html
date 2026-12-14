@@ -312,14 +312,17 @@ body[data-tab=songs] #keyPill,body[data-tab=quiz] #keyPill{display:none}
 .part .sm+.sm{margin-top:4px}
 .src{font-size:14px;color:var(--mute);margin-top:10px}
 .empty{padding:24px 0}
+.song-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.song-controls label{display:grid;gap:4px;min-width:0;font-size:12px;color:var(--mute)}.song-controls select{width:100%;min-width:0;min-height:44px;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}.sbar .fchip{border:1px solid var(--line);font-size:13px;min-height:36px;font-weight:550;padding:0 10px}.sbar .fchip[aria-pressed=true]{border-color:var(--accent);background:var(--panel2);color:var(--ink)}.sbar .search{border:1px solid var(--line);border-radius:10px;min-height:44px}.song-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}.song-summary button{border:0;background:transparent;color:var(--accent);font-size:13px;padding:8px 0;min-height:36px}.song-summary button:disabled{opacity:.4}.song{border-top:1px solid var(--line);margin-top:8px;padding:14px 0}.grp{padding-top:20px;font-size:23px}.grp small{font-size:12px}
 .sources{padding:22px 0 10px;border-top:2px solid var(--ink);font-size:14.5px;color:var(--mute);margin-top:14px}
 .sources p+p{margin-top:8px}
 </style>
-<div class="wrap vh"><h2>Songs</h2><p class="mute">Songs aus den Liederbüchern Das Ding 1 bis 4, dazu ein paar aktuelle Hits, mit den Funktionen dahinter. Tipp auf Mitspielen: Die Akkorde laufen dann live mit, Takt für Takt. Die Akkorde stehen in der Originaltonart. Dein Buch druckt manche Songs vielleicht in einer anderen Tonart, die Funktionen bleiben aber gleich.</p></div>
+<div class="wrap vh"><h2>Songs</h2><p class="mute">Songs aus Das Ding 1–4, aktuelle Hits und Weihnachtslieder. Filtere nach Spieltonart und tippe auf Mitspielen, um den Akkorden live zu folgen. Weihnachtslieder sind vereinfachte Übefassungen.</p></div>
 <div class="wrap">
   <div class="sbar">
-    <div class="fchips" role="group" aria-label="Songs filtern"><button class="fchip" data-act="sfilter" data-f="all" aria-pressed="true">Alle</button><button class="fchip" data-act="sfilter" data-f="dd1" aria-pressed="false">Das Ding 1</button><button class="fchip" data-act="sfilter" data-f="dd2" aria-pressed="false">Das Ding 2</button><button class="fchip" data-act="sfilter" data-f="dd3" aria-pressed="false">Das Ding 3</button><button class="fchip" data-act="sfilter" data-f="dd4" aria-pressed="false">Das Ding 4</button><button class="fchip" data-act="sfilter" data-f="hit" aria-pressed="false">Aktuelle Charts</button></div>
+    <div class="fchips" role="group" aria-label="Songs filtern"><button class="fchip" data-act="sfilter" data-f="all" aria-pressed="true">Alle</button><button class="fchip" data-act="sfilter" data-f="dd1" aria-pressed="false">Das Ding 1</button><button class="fchip" data-act="sfilter" data-f="dd2" aria-pressed="false">Das Ding 2</button><button class="fchip" data-act="sfilter" data-f="dd3" aria-pressed="false">Das Ding 3</button><button class="fchip" data-act="sfilter" data-f="dd4" aria-pressed="false">Das Ding 4</button><button class="fchip" data-act="sfilter" data-f="hit" aria-pressed="false">Aktuelle Charts</button><button class="fchip" data-act="sfilter" data-f="christmas" aria-pressed="false">Weihnachtslieder</button></div>
+    <div class="song-controls"><label>Tonart<select id="skey" aria-label="Tonart filtern"></select></label><label>Sortieren nach<select id="ssort" aria-label="Songs sortieren"><option value="source">Liedergruppe</option><option value="key">Tonart</option><option value="title">Titel A–Z</option></select></label></div>
     <input class="search" id="ssearch" type="search" placeholder="Songs oder Interpreten suchen" aria-label="Songs oder Interpreten suchen" autocomplete="off">
+    <div class="song-summary"><span id="scount" role="status" aria-live="polite"></span><button data-act="sreset" id="sreset">Filter zurücksetzen</button></div>
   </div>
   <div id="songlist"></div>
   <div class="sources">
@@ -466,6 +469,9 @@ body.pa-open{overflow:hidden}
 .pa-tempo{display:flex;align-items:center;gap:6px;font-weight:600}
 .pa-tempo output{min-width:4.8em;text-align:center}
 .pago{flex:none}
+
+/* Lyric player: compact fixed controls, a continuous time-synchronised score. */
+.lyric-mode .pa-now{gap:6px;padding-bottom:7px;grid-template-columns:1.35fr 1fr}.lyric-mode .pa-cur{min-height:76px;padding:8px 12px;border-radius:12px}.lyric-mode .pa-cl b{font-size:35px}.lyric-mode .pa-cur .dg{width:53px}.lyric-mode .pa-nx{border:1px solid var(--line);border-radius:12px;padding:5px;grid-template-columns:1fr auto;align-items:center}.lyric-mode .pa-nx .dg{grid-column:2;grid-row:1/4;width:45px}.lyric-mode .pa-nx b{font-size:24px}.lyric-mode .pa-bt{gap:6px;min-height:8px}.lyric-mode .pa-bt i{width:9px;height:9px;border-width:1px}.lyric-mode .pa-sheet{border-top:1px solid var(--line);padding-bottom:50vh;scroll-behavior:auto}.lp-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:100%;font-size:12px}.lp-controls[hidden]{display:none}.lp-controls output{margin-left:auto;color:var(--mute)}.lyric-mode .pa-bar{gap:6px;padding-top:7px}.lyric-mode .pa-barw{border-top:1px solid var(--line)}.lyric-mode .pa-top{gap:5px}.lp-info{font-size:12px;color:var(--mute);margin:10px 0 12px;line-height:1.4}.lp-row{padding:9px 5px 12px;border-bottom:1px solid var(--line);border-radius:8px;transition:opacity .15s,background .15s;line-height:1.4}.lp-row.active{background:var(--panel)}.lp-row.past{opacity:.52}.lp-label{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.11em;margin:0 0 5px}.lp-line{display:flex;align-items:flex-start;flex-wrap:wrap;column-gap:5px;row-gap:4px}.lp-seg{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;color:var(--ink);border:0;background:transparent;text-align:left;padding:3px 4px 5px;border-radius:6px;cursor:pointer;max-width:100%;white-space:normal}.lp-seg strong{font-size:14px;line-height:1.3;font-weight:650;color:var(--t)}.lp-seg.f-s strong{color:var(--s)}.lp-seg.f-d strong{color:var(--d)}.lp-seg span{font-size:clamp(16px,4.6vw,23px);line-height:1.2}.lp-seg.current{background:var(--bg);box-shadow:inset 0 -2px 0 var(--t)}.lp-seg.current.f-s{box-shadow:inset 0 -2px 0 var(--s)}.lp-seg.current.f-d{box-shadow:inset 0 -2px 0 var(--d)}.lp-seg.current strong{font-weight:800}.lp-seg:focus-visible{outline:2px solid var(--t)}.lp-end{padding:16px 0;color:var(--mute);font-size:13px}.lyric-mode .pa-head h2{font-size:clamp(19px,5vw,27px)} .lyric-mode .pa-bar{display:grid;grid-template-columns:1fr auto;align-items:center}.lyric-mode .pa-bar>[data-act=paplay]{grid-column:1;grid-row:1;justify-self:start}.lyric-mode .pa-tempo{grid-column:2;grid-row:1}.lyric-mode .lp-controls{grid-column:1/-1;grid-row:2}.lyric-mode .pa-bar>.seg{grid-column:1/-1;grid-row:3;justify-self:start}.lyric-mode .pa-bar .iconbtn{width:37px;height:37px}.lyric-mode .pa-bar .fchip{padding:7px 10px;min-height:34px}.lyric-mode .pa-bar .seg button{padding:5px 10px}.lyric-mode .pa-bar .btn{min-height:37px;padding:7px 15px}
 </style>
 <div class="pav" id="pa" role="dialog" aria-modal="true" aria-labelledby="paTitle" hidden>
   <div class="wrap pa-top">
@@ -476,6 +482,7 @@ body.pa-open{overflow:hidden}
   <div class="pa-sheet" id="paSheet"><div class="wrap" id="paLines"></div></div>
   <div class="pa-barw"><div class="wrap pa-bar">
     <button class="btn" data-act="paplay" data-pid="pa" data-label="Start" aria-pressed="false"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span class="lbl">Start</span></button>
+    <div id="lpControls" class="lp-controls" hidden><button class="fchip" data-act="lprestart">↺ Anfang</button><button class="fchip" data-act="lpauto" aria-pressed="true">Auto-Scroll</button><output id="lpProgress"></output></div>
     <div class="pa-tempo" role="group" aria-label="Tempo"><button class="iconbtn" data-act="patempo" data-d="-4" aria-label="Langsamer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><output id="paTempo">80 BPM</output><button class="iconbtn" data-act="patempo" data-d="4" aria-label="Schneller"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
     <div class="seg" role="group" aria-label="Spielweise"><button data-act="feel" data-v="strum" aria-pressed="true">Schlagen</button><button data-act="feel" data-v="ballad" aria-pressed="false">Ballade</button><button data-act="feel" data-v="pick" aria-pressed="false">Zupfen</button></div>
   </div></div>
@@ -712,6 +719,448 @@ const SONGS = [
   { id: 'smile', t: 'Die With A Smile', a: 'Lady Gaga & Bruno Mars', y: 2024, tags: ['hit'], src: 'Ultimate Guitar',
     parts: [{ s: 'Strophe', k: 'A', ch: ['A', 'D'], f: ['T', 'S'], p: 'pendulum', x: 'Gespielt als {c:A}maj7 – {c:D}maj7.' }] }
 ];
+SONGS.push(...[
+  {
+    "id": "x-morgen",
+    "t": "Morgen kommt der Weihnachtsmann",
+    "a": "Traditionell",
+    "y": "",
+    "tags": [
+      "christmas"
+    ],
+    "src": "Wikibooks (Mjchael), CC BY-SA; bearbeitet",
+    "url": "https://de.wikibooks.org/wiki/Benutzer:Mjchael/Sammlungen/Weihnschtslieder",
+    "parts": [
+      {
+        "s": "Strophe (4/4)",
+        "k": "D",
+        "ch": [
+          "D",
+          "G",
+          "D",
+          "G",
+          "D",
+          "A",
+          "D",
+          "G",
+          "D",
+          "A",
+          "D",
+          "G",
+          "D",
+          "A",
+          "D",
+          "G",
+          "D",
+          "G",
+          "D",
+          "A",
+          "D"
+        ],
+        "f": [
+          "T",
+          "S",
+          "T",
+          "S",
+          "T",
+          "D",
+          "T",
+          "S",
+          "T",
+          "D",
+          "T",
+          "S",
+          "T",
+          "D",
+          "T",
+          "S",
+          "T",
+          "S",
+          "T",
+          "D",
+          "T"
+        ],
+        "b": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          6,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "x": "Vereinfachte Übebegleitung, ggf. transponiert. Liedtext im Mitspielmodus."
+      }
+    ]
+  },
+  {
+    "id": "x-alle",
+    "t": "Alle Jahre wieder",
+    "a": "Friedrich Silcher",
+    "y": "",
+    "tags": [
+      "christmas"
+    ],
+    "src": "Wikibooks (Mjchael), CC BY-SA; bearbeitet",
+    "url": "https://de.wikibooks.org/wiki/Benutzer:Mjchael/Sammlungen/Weihnschtslieder",
+    "parts": [
+      {
+        "s": "Strophe (4/4)",
+        "k": "D",
+        "ch": [
+          "D",
+          "A",
+          "D",
+          "G",
+          "A",
+          "D",
+          "G",
+          "A",
+          "D",
+          "A",
+          "D"
+        ],
+        "f": [
+          "T",
+          "D",
+          "T",
+          "S",
+          "D",
+          "T",
+          "S",
+          "D",
+          "T",
+          "D",
+          "T"
+        ],
+        "b": [
+          6,
+          2,
+          2,
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          2,
+          4
+        ],
+        "x": "Vereinfachte Übebegleitung, ggf. transponiert. Liedtext im Mitspielmodus."
+      }
+    ]
+  },
+  {
+    "id": "x-kinder",
+    "t": "Ihr Kinderlein kommet",
+    "a": "Johann Abraham Peter Schulz",
+    "y": "",
+    "tags": [
+      "christmas"
+    ],
+    "src": "Wikibooks (Mjchael), CC BY-SA; bearbeitet",
+    "url": "https://de.wikibooks.org/wiki/Benutzer:Mjchael/Sammlungen/Weihnschtslieder",
+    "parts": [
+      {
+        "s": "Strophe (4/4, ohne Auftakt)",
+        "k": "G",
+        "ch": [
+          "G",
+          "D",
+          "G",
+          "D",
+          "G",
+          "D",
+          "G",
+          "C",
+          "G",
+          "D",
+          "G"
+        ],
+        "f": [
+          "T",
+          "D",
+          "T",
+          "D",
+          "T",
+          "D",
+          "T",
+          "S",
+          "T",
+          "D",
+          "T"
+        ],
+        "b": [
+          4,
+          2,
+          6,
+          2,
+          2,
+          4,
+          2,
+          2,
+          4,
+          2,
+          2
+        ],
+        "x": "Vereinfachte Übebegleitung, ggf. transponiert. Liedtext im Mitspielmodus."
+      }
+    ]
+  },
+  {
+    "id": "x-leise",
+    "t": "Leise rieselt der Schnee",
+    "a": "Eduard Ebel",
+    "y": "",
+    "tags": [
+      "christmas"
+    ],
+    "src": "Wikibooks (Mjchael), CC BY-SA; bearbeitet",
+    "url": "https://de.wikibooks.org/wiki/Benutzer:Mjchael/Sammlungen/Weihnschtslieder",
+    "parts": [
+      {
+        "s": "Strophe (3/4)",
+        "k": "C",
+        "ch": [
+          "C",
+          "G",
+          "C",
+          "F",
+          "C",
+          "G",
+          "G7",
+          "Am",
+          "Dm",
+          "G7",
+          "C"
+        ],
+        "f": [
+          "T",
+          "D",
+          "T",
+          "S",
+          "T",
+          "D",
+          "D7",
+          "Tp",
+          "Sp",
+          "D7",
+          "T"
+        ],
+        "b": [
+          3,
+          3,
+          6,
+          6,
+          6,
+          3,
+          3,
+          6,
+          3,
+          3,
+          6
+        ],
+        "x": "Vereinfachte Übebegleitung, ggf. transponiert. Liedtext im Mitspielmodus."
+      }
+    ]
+  },
+  {
+    "id": "x-jingle",
+    "t": "Jingle Bells",
+    "a": "James Lord Pierpont",
+    "y": "",
+    "tags": [
+      "christmas"
+    ],
+    "src": "Akkordübersicht: ChromTuner; eigene Übefassung",
+    "url": "https://chromtuner.com/de/chords/songs/christmas",
+    "parts": [
+      {
+        "s": "Refrain (4/4, vereinfacht)",
+        "k": "G",
+        "ch": [
+          "G",
+          "G",
+          "C",
+          "G",
+          "D7",
+          "G",
+          "G",
+          "C",
+          "G",
+          "D7",
+          "G"
+        ],
+        "f": [
+          "T",
+          "T",
+          "S",
+          "T",
+          "D7",
+          "T",
+          "T",
+          "S",
+          "T",
+          "D7",
+          "T"
+        ],
+        "b": [
+          8,
+          8,
+          4,
+          4,
+          8,
+          8,
+          8,
+          4,
+          4,
+          4,
+          4
+        ],
+        "x": "Vereinfachte Übebegleitung, ggf. transponiert. Liedtext im Mitspielmodus."
+      }
+    ]
+  },
+  {
+    "id": "x-stille",
+    "t": "Stille Nacht, heilige Nacht",
+    "a": "Franz Xaver Gruber",
+    "y": "",
+    "tags": [
+      "christmas"
+    ],
+    "src": "Akkordübersicht: ChromTuner; eigene Übefassung",
+    "url": "https://chromtuner.com/de/chords/songs/christmas",
+    "parts": [
+      {
+        "s": "Strophe (3/4, vereinfacht)",
+        "k": "G",
+        "ch": [
+          "G",
+          "G",
+          "D7",
+          "G",
+          "C",
+          "G",
+          "C",
+          "G",
+          "D7",
+          "G",
+          "D7",
+          "G"
+        ],
+        "f": [
+          "T",
+          "T",
+          "D7",
+          "T",
+          "S",
+          "T",
+          "S",
+          "T",
+          "D7",
+          "T",
+          "D7",
+          "T"
+        ],
+        "b": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          3,
+          3,
+          6
+        ],
+        "x": "Vereinfachte Übebegleitung, ggf. transponiert. Liedtext im Mitspielmodus."
+      }
+    ]
+  },
+  {
+    "id": "x-tannen",
+    "t": "O Tannenbaum",
+    "a": "Traditionell",
+    "y": "",
+    "tags": [
+      "christmas"
+    ],
+    "src": "Akkordübersicht: ChromTuner; eigene Übefassung",
+    "url": "https://chromtuner.com/de/chords/songs/christmas",
+    "parts": [
+      {
+        "s": "Strophe (3/4, vereinfacht)",
+        "k": "C",
+        "ch": [
+          "C",
+          "G7",
+          "C",
+          "C",
+          "G7",
+          "C",
+          "C",
+          "G7",
+          "C",
+          "G7",
+          "C",
+          "G7",
+          "C"
+        ],
+        "f": [
+          "T",
+          "D7",
+          "T",
+          "T",
+          "D7",
+          "T",
+          "T",
+          "D7",
+          "T",
+          "D7",
+          "T",
+          "D7",
+          "T"
+        ],
+        "b": [
+          6,
+          3,
+          3,
+          6,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          6,
+          3,
+          3
+        ],
+        "x": "Vereinfachte Übebegleitung, ggf. transponiert. Liedtext im Mitspielmodus."
+      }
+    ]
+  }
+]);
+/* Original gemeinfreie Texte; eigene vereinfachte Übe-Begleitungen. */
+const LYRICS = {"x-stille":{"key":"G","meter":3,"bpm":84,"author":"Joseph Mohr (1792–1848); Franz Xaver Gruber (1787–1863)","rows":[{"label":"Strophe 1","items":[{"f":"T","b":6,"text":"Stille Nacht!"},{"f":"T","b":6,"text":"Heilige Nacht!"}]},{"label":"","items":[{"f":"D","b":6,"text":"Alles schläft,"},{"f":"T","b":6,"text":"einsam wacht"}]},{"label":"","items":[{"f":"S","b":6,"text":"Nur das traute"},{"f":"T","b":6,"text":"hochheilige Paar."}]},{"label":"","items":[{"f":"S","b":6,"text":"Holder Knabe"},{"f":"T","b":6,"text":"im lockigen Haar,"}]},{"label":"","items":[{"f":"D7","b":6,"text":"Schlaf in himmlischer"},{"f":"T","b":3,"text":"Ruh,"}]},{"label":"","items":[{"f":"T","b":3,"text":"Schlaf in"},{"f":"D7","b":3,"text":"himmlischer"},{"f":"T","b":3,"text":"Ruh!"}]},{"label":"Strophe 2","items":[{"f":"T","b":6,"text":"Stille Nacht!"},{"f":"T","b":6,"text":"Heilige Nacht!"}]},{"label":"","items":[{"f":"D","b":6,"text":"Hirten erst"},{"f":"T","b":6,"text":"kundgemacht"}]},{"label":"","items":[{"f":"S","b":6,"text":"Durch der Engel"},{"f":"T","b":6,"text":"Halleluja,"}]},{"label":"","items":[{"f":"S","b":6,"text":"Tönt es laut"},{"f":"T","b":6,"text":"von fern und nah:"}]},{"label":"","items":[{"f":"D7","b":6,"text":"Christ, der Retter"},{"f":"T","b":3,"text":"ist da,"}]},{"label":"","items":[{"f":"T","b":3,"text":"Christ, der"},{"f":"D7","b":3,"text":"Retter ist"},{"f":"T","b":3,"text":"da!"}]},{"label":"Strophe 3","items":[{"f":"T","b":6,"text":"Stille Nacht!"},{"f":"T","b":6,"text":"Heilige Nacht!"}]},{"label":"","items":[{"f":"D","b":6,"text":"Gottes Sohn,"},{"f":"T","b":6,"text":"o wie lacht"}]},{"label":"","items":[{"f":"S","b":6,"text":"Lieb aus deinem"},{"f":"T","b":6,"text":"göttlichen Mund,"}]},{"label":"","items":[{"f":"S","b":6,"text":"Da uns schlägt"},{"f":"T","b":6,"text":"die rettende Stund,"}]},{"label":"","items":[{"f":"D7","b":6,"text":"Christ, in deiner"},{"f":"T","b":3,"text":"Geburt,"}]},{"label":"","items":[{"f":"T","b":3,"text":"Christ, in"},{"f":"D7","b":3,"text":"deiner"},{"f":"T","b":3,"text":"Geburt!"}]}]},"x-alle":{"key":"D","meter":4,"bpm":92,"author":"Wilhelm Hey (1789–1854); Friedrich Silcher (1789–1860)","rows":[{"label":"Strophe 1","items":[{"f":"T","b":4,"text":"Alle Jahre"},{"f":"D","b":4,"text":"wieder"}]},{"label":"","items":[{"f":"T","b":4,"text":"Kommt das"},{"f":"D","b":4,"text":"Christuskind"}]},{"label":"","items":[{"f":"S","b":4,"text":"Auf die Erde"},{"f":"T","b":4,"text":"nieder,"}]},{"label":"","items":[{"f":"D7","b":4,"text":"Wo wir Menschen"},{"f":"T","b":4,"text":"sind."}]},{"label":"Strophe 2","items":[{"f":"T","b":4,"text":"Kehrt mit seinem"},{"f":"D","b":4,"text":"Segen"}]},{"label":"","items":[{"f":"T","b":4,"text":"Ein in"},{"f":"D","b":4,"text":"jedes Haus,"}]},{"label":"","items":[{"f":"S","b":4,"text":"Geht auf allen"},{"f":"T","b":4,"text":"Wegen"}]},{"label":"","items":[{"f":"D7","b":4,"text":"Mit uns ein und"},{"f":"T","b":4,"text":"aus."}]},{"label":"Strophe 3","items":[{"f":"T","b":4,"text":"Steht auch mir zur"},{"f":"D","b":4,"text":"Seite"}]},{"label":"","items":[{"f":"T","b":4,"text":"Still und"},{"f":"D","b":4,"text":"unerkannt,"}]},{"label":"","items":[{"f":"S","b":4,"text":"Dass es treu mich"},{"f":"T","b":4,"text":"leite"}]},{"label":"","items":[{"f":"D7","b":4,"text":"An der lieben"},{"f":"T","b":4,"text":"Hand."}]}]},"x-leise":{"key":"C","meter":3,"bpm":90,"author":"Eduard Ebel (1839–1905); Melodie traditionell","rows":[{"label":"Strophe 1","items":[{"f":"T","b":3,"text":"Leise"},{"f":"D","b":3,"text":"rieselt der"},{"f":"T","b":6,"text":"Schnee,"}]},{"label":"","items":[{"f":"S","b":3,"text":"Still und"},{"f":"S","b":3,"text":"starr ruht der"},{"f":"T","b":6,"text":"See,"}]},{"label":"","items":[{"f":"D","b":3,"text":"Weihnachtlich"},{"f":"D7","b":3,"text":"glänzet der"},{"f":"Tp","b":6,"text":"Wald:"}]},{"label":"","items":[{"f":"Sp","b":3,"text":"Freue dich,"},{"f":"D7","b":3,"text":"Christkind kommt"},{"f":"T","b":6,"text":"bald!"}]},{"label":"Strophe 2","items":[{"f":"T","b":3,"text":"In den"},{"f":"D","b":3,"text":"Herzen ist’s"},{"f":"T","b":6,"text":"warm,"}]},{"label":"","items":[{"f":"S","b":3,"text":"Still schweigt"},{"f":"S","b":3,"text":"Kummer und"},{"f":"T","b":6,"text":"Harm,"}]},{"label":"","items":[{"f":"D","b":3,"text":"Sorge des"},{"f":"D7","b":3,"text":"Lebens"},{"f":"Tp","b":6,"text":"verhallt:"}]},{"label":"","items":[{"f":"Sp","b":3,"text":"Freue dich,"},{"f":"D7","b":3,"text":"Christkind kommt"},{"f":"T","b":6,"text":"bald!"}]},{"label":"Strophe 3","items":[{"f":"T","b":3,"text":"Bald ist"},{"f":"D","b":3,"text":"heilige"},{"f":"T","b":6,"text":"Nacht,"}]},{"label":"","items":[{"f":"S","b":3,"text":"Chor"},{"f":"S","b":3,"text":"der Engel"},{"f":"T","b":6,"text":"erwacht,"}]},{"label":"","items":[{"f":"D","b":3,"text":"Horch nur, wie"},{"f":"D7","b":3,"text":"lieblich es"},{"f":"Tp","b":6,"text":"schallt:"}]},{"label":"","items":[{"f":"Sp","b":3,"text":"Freue dich,"},{"f":"D7","b":3,"text":"Christkind kommt"},{"f":"T","b":6,"text":"bald!"}]}]},"x-kinder":{"key":"G","meter":4,"bpm":100,"author":"Christoph von Schmid (1768–1854); Johann Abraham Peter Schulz (1747–1800)","rows":[{"label":"Strophe 1","items":[{"f":"T","b":4,"text":"Ihr Kinderlein"},{"f":"D","b":2,"text":"kommet, o"},{"f":"T","b":2,"text":"kommet doch all!"}]},{"label":"","items":[{"f":"T","b":4,"text":"Zur Krippe her"},{"f":"D","b":2,"text":"kommet in"},{"f":"T","b":2,"text":"Bethlehems Stall"}]},{"label":"","items":[{"f":"D","b":4,"text":"Und seht, was in"},{"f":"T","b":2,"text":"dieser"},{"f":"S","b":2,"text":"hochheiligen Nacht"}]},{"label":"","items":[{"f":"T","b":4,"text":"Der Vater im"},{"f":"D","b":2,"text":"Himmel für"},{"f":"T","b":2,"text":"Freude uns macht."}]},{"label":"Strophe 2","items":[{"f":"T","b":4,"text":"O seht in der"},{"f":"D","b":2,"text":"Krippe, im"},{"f":"T","b":2,"text":"nächtlichen Stall,"}]},{"label":"","items":[{"f":"T","b":4,"text":"Seht hier bei des"},{"f":"D","b":2,"text":"Lichtleins"},{"f":"T","b":2,"text":"hellglänzendem Strahl"}]},{"label":"","items":[{"f":"D","b":4,"text":"In reinlichen"},{"f":"T","b":2,"text":"Windeln das"},{"f":"S","b":2,"text":"himmlische Kind,"}]},{"label":"","items":[{"f":"T","b":4,"text":"Viel schöner und"},{"f":"D","b":2,"text":"holder, als"},{"f":"T","b":2,"text":"Engel es sind."}]},{"label":"Strophe 3","items":[{"f":"T","b":4,"text":"Da liegt es, das"},{"f":"D","b":2,"text":"Kindlein, auf"},{"f":"T","b":2,"text":"Heu und auf Stroh,"}]},{"label":"","items":[{"f":"T","b":4,"text":"Maria und"},{"f":"D","b":2,"text":"Joseph"},{"f":"T","b":2,"text":"betrachten es froh;"}]},{"label":"","items":[{"f":"D","b":4,"text":"Die redlichen"},{"f":"T","b":2,"text":"Hirten knien"},{"f":"S","b":2,"text":"betend davor,"}]},{"label":"","items":[{"f":"T","b":4,"text":"Hoch oben schwebt"},{"f":"D","b":2,"text":"jubelnd der"},{"f":"T","b":2,"text":"Engelein Chor."}]}]},"x-morgen":{"key":"D","meter":4,"bpm":104,"author":"August Heinrich Hoffmann von Fallersleben (1798–1874); traditionelle Melodie","rows":[{"label":"Strophe 1","items":[{"f":"T","b":4,"text":"Morgen kommt der"},{"f":"D","b":4,"text":"Weihnachtsmann,"}]},{"label":"","items":[{"f":"T","b":4,"text":"Kommt mit"},{"f":"D7","b":2,"text":"seinen"},{"f":"T","b":2,"text":"Gaben."}]},{"label":"","items":[{"f":"D","b":4,"text":"Trommel, Pfeife"},{"f":"T","b":4,"text":"und Gewehr,"}]},{"label":"","items":[{"f":"D","b":4,"text":"Fahn und Säbel"},{"f":"T","b":4,"text":"und noch mehr,"}]},{"label":"","items":[{"f":"T","b":4,"text":"Ja, ein ganzes"},{"f":"D","b":4,"text":"Kriegesheer"}]},{"label":"","items":[{"f":"T","b":4,"text":"Möcht ich"},{"f":"D7","b":2,"text":"gerne"},{"f":"T","b":2,"text":"haben."}]},{"label":"Strophe 2","items":[{"f":"T","b":4,"text":"Doch du weißt ja"},{"f":"D","b":4,"text":"unsern Wunsch,"}]},{"label":"","items":[{"f":"T","b":4,"text":"Kennest"},{"f":"D7","b":2,"text":"unsre"},{"f":"T","b":2,"text":"Herzen."}]},{"label":"","items":[{"f":"D","b":4,"text":"Kinder, Vater"},{"f":"T","b":4,"text":"und Mama,"}]},{"label":"","items":[{"f":"D","b":4,"text":"Auch sogar der"},{"f":"T","b":4,"text":"Großpapa,"}]},{"label":"","items":[{"f":"T","b":4,"text":"Alle, alle"},{"f":"D","b":4,"text":"sind wir da,"}]},{"label":"","items":[{"f":"T","b":4,"text":"Warten"},{"f":"D7","b":2,"text":"dein mit"},{"f":"T","b":2,"text":"Schmerzen."}]}]},"x-tannen":{"key":"C","meter":3,"bpm":105,"author":"August Zarnack (1777–1827); Ernst Anschütz (1780–1861); traditionelle Melodie","rows":[{"label":"Strophe 1","items":[{"f":"T","b":6,"text":"O Tannenbaum, o Tannenbaum,"},{"f":"D7","b":3,"text":"wie treu sind"},{"f":"T","b":3,"text":"deine Blätter!"}]},{"label":"","items":[{"f":"T","b":6,"text":"Du grünst nicht"},{"f":"D7","b":3,"text":"nur zur"},{"f":"T","b":3,"text":"Sommerzeit,"}]},{"label":"","items":[{"f":"T","b":3,"text":"Nein, auch im"},{"f":"D7","b":3,"text":"Winter, wenn es"},{"f":"T","b":6,"text":"schneit."}]},{"label":"","items":[{"f":"T","b":6,"text":"O Tannenbaum, o Tannenbaum,"},{"f":"D7","b":3,"text":"wie treu sind"},{"f":"T","b":3,"text":"deine Blätter!"}]},{"label":"Strophe 2","items":[{"f":"T","b":6,"text":"O Tannenbaum, o Tannenbaum,"},{"f":"D7","b":3,"text":"du kannst mir"},{"f":"T","b":3,"text":"sehr gefallen!"}]},{"label":"","items":[{"f":"T","b":6,"text":"Wie oft hat"},{"f":"D7","b":3,"text":"nicht zur"},{"f":"T","b":3,"text":"Weihnachtszeit"}]},{"label":"","items":[{"f":"T","b":3,"text":"Ein Baum von"},{"f":"D7","b":3,"text":"dir mich hoch"},{"f":"T","b":6,"text":"erfreut!"}]},{"label":"","items":[{"f":"T","b":6,"text":"O Tannenbaum, o Tannenbaum,"},{"f":"D7","b":3,"text":"du kannst mir"},{"f":"T","b":3,"text":"sehr gefallen!"}]},{"label":"Strophe 3","items":[{"f":"T","b":6,"text":"O Tannenbaum, o Tannenbaum,"},{"f":"D7","b":3,"text":"dein Kleid will"},{"f":"T","b":3,"text":"mich was lehren:"}]},{"label":"","items":[{"f":"T","b":6,"text":"Die"},{"f":"D7","b":3,"text":"Hoffnung und"},{"f":"T","b":3,"text":"Beständigkeit"}]},{"label":"","items":[{"f":"T","b":3,"text":"Gibt Trost und"},{"f":"D7","b":3,"text":"Kraft zu jeder"},{"f":"T","b":6,"text":"Zeit."}]},{"label":"","items":[{"f":"T","b":6,"text":"O Tannenbaum, o Tannenbaum,"},{"f":"D7","b":3,"text":"dein Kleid will"},{"f":"T","b":3,"text":"mich was lehren!"}]}]},"x-jingle":{"key":"G","meter":4,"bpm":120,"author":"James Lord Pierpont (1822–1893)","rows":[{"label":"Strophe 1","items":[{"f":"T","b":4,"text":"Dashing through the"},{"f":"T","b":4,"text":"snow,"},{"f":"S","b":4,"text":"in a one-horse open"},{"f":"S","b":4,"text":"sleigh,"}]},{"label":"","items":[{"f":"D","b":4,"text":"O’er the fields we"},{"f":"D","b":4,"text":"go,"},{"f":"T","b":4,"text":"laughing all the"},{"f":"T","b":4,"text":"way."}]},{"label":"","items":[{"f":"T","b":4,"text":"Bells on bobtails"},{"f":"T","b":4,"text":"ring,"},{"f":"S","b":4,"text":"making spirits"},{"f":"S","b":4,"text":"bright,"}]},{"label":"","items":[{"f":"D","b":4,"text":"What fun it is to ride"},{"f":"D","b":4,"text":"and sing a"},{"f":"T","b":4,"text":"sleighing song"},{"f":"D7","b":4,"text":"tonight!"}]},{"label":"Refrain","items":[{"f":"T","b":4,"text":"Jingle bells,"},{"f":"T","b":4,"text":"jingle bells,"}]},{"label":"","items":[{"f":"T","b":4,"text":"Jingle all the"},{"f":"T","b":4,"text":"way!"}]},{"label":"","items":[{"f":"S","b":4,"text":"Oh what fun it is to"},{"f":"T","b":4,"text":"ride"}]},{"label":"","items":[{"f":"D","b":4,"text":"In a one-horse open"},{"f":"D7","b":4,"text":"sleigh, hey!"}]},{"label":"","items":[{"f":"T","b":4,"text":"Jingle bells,"},{"f":"T","b":4,"text":"jingle bells,"}]},{"label":"","items":[{"f":"T","b":4,"text":"Jingle all the"},{"f":"T","b":4,"text":"way!"}]},{"label":"","items":[{"f":"S","b":4,"text":"Oh what fun it is to"},{"f":"T","b":4,"text":"ride"}]},{"label":"","items":[{"f":"D7","b":4,"text":"In a one-horse open"},{"f":"T","b":4,"text":"sleigh!"}]}]}};
 const keyLabel = (s, pt) => s.minor ? keyName(s.minor, true) : keyName(pt.k);
 const volTag = s => s.dd ? ` <span class="vt">Das Ding ${s.dd}</span>` : '';
 const volTxt = s => s.dd ? ` (Das Ding ${s.dd})` : '';
@@ -903,7 +1352,8 @@ function play(o) {
       ev(t0, () => { hl(o.id, idx, st.fn); if (o.onStep) o.onStep(abs, idx, dur); });
       if (o.onBeat) for (let k = 0; k < st.b; k++) ev(t0 + k * spb, () => o.onBeat(abs, k, st.b));
       damp(t0, SOUNDING(st.v));
-      feel.filter(e => e.b < st.b - 0.01).forEach(e => { const tt = t0 + e.b * spb; if (e.k === 'pick') pickNote(st.v, e.n, tt, e.v); else strum(st.v, tt, e.k, e.v); });
+      const meter=o.meter||Math.max(st.b,4);
+      for(let off=0;off<st.b;off+=meter) feel.filter(e=>e.b<meter && off+e.b<st.b-0.01).forEach(e=>{ const tt=t0+(off+e.b)*spb; if(e.k==='pick')pickNote(st.v,e.n,tt,e.v);else strum(st.v,tt,e.k,e.v); });
       t = t0 + dur; i++; n++;
     }
   };
@@ -1234,23 +1684,42 @@ function matchText(seq) {
 }
 
 /* ---------- Songs ---------- */
-const SF = { f: 'all', q: '' };
-const GROUPS = { 1: ['Das Ding 1', 'Edition DUX, D 66'], 2: ['Das Ding 2', 'Edition DUX, D 77'], 3: ['Das Ding 3', 'Edition DUX, D 88'], 4: ['Das Ding 4', 'Edition DUX, D 99'], 9: ['Aktuelle Charts', 'Nicht in den Büchern: dieselben Reihenfolgen in neuen Hits'] };
-function renderSongs() {
-  const q = SF.q.trim().toLowerCase(), inF = s => SF.f === 'all' || (SF.f === 'hit' ? !s.dd : s.dd === Number(SF.f.slice(2)));
-  const list = SONGS.filter(s => inF(s) && (!q || (s.t + ' ' + s.a).toLowerCase().includes(q))).sort((a, b) => ((a.dd || 9) - (b.dd || 9)) || a.t.localeCompare(b.t, 'de'));
-  let last = 0, html = '';
-  list.forEach(s => { const g = s.dd || 9; if (g !== last) { html += `<h3 class="grp">${GROUPS[g][0]}<small>${GROUPS[g][1]}</small></h3>`; last = g; } html += songCard(s); });
-  $('#songlist').innerHTML = list.length ? html : `<p class="empty">Kein Song passt zu „${esc(SF.q)}“. Versuch einen Interpreten oder lösch die Suche.</p>`;
-  if (P.id) uiPlaying(P.id, true);
+const SF = { f:'all', q:'', key:'all', sort:'source' };
+const GROUPS = { 1:['Das Ding 1','Edition DUX, D 66'], 2:['Das Ding 2','Edition DUX, D 77'], 3:['Das Ding 3','Edition DUX, D 88'], 4:['Das Ding 4','Edition DUX, D 99'], 9:['Aktuelle Charts','Neue Hits'], 10:['Weihnachtslieder','Traditionelle Lieder · vereinfachte Übefassungen'] };
+const songKey=(s,pt)=>s.minor?s.minor+'m':pt.k;
+const songGroup=s=>s.tags.includes('christmas')?10:(s.dd||9);
+const SONG_KEY_ORDER=KEYS.flatMap(k=>[k.id,chordOf(k.id,'Tp')]);
+const songKeyName=k=>keyName(k.endsWith('m')?k.slice(0,-1):k,k.endsWith('m'));
+const sameSongKey=(a,b)=>parse(a).root===parse(b).root&&a.endsWith('m')===b.endsWith('m');
+function renderSongs(){
+ const q=SF.q.trim().toLocaleLowerCase('de');
+ const group=SONGS.filter(s=>SF.f==='all'||(SF.f==='hit'?s.tags.includes('hit'):SF.f==='christmas'?s.tags.includes('christmas'):s.dd===Number(SF.f.slice(2))));
+ $('#skey').innerHTML='<option value="all">Alle Tonarten</option>'+SONG_KEY_ORDER.map(k=>`<option value="${k}">${esc(songKeyName(k))} (${group.filter(s=>s.parts.some(pt=>sameSongKey(songKey(s,pt),k))).length})</option>`).join('');
+ $('#skey').value=SF.key;$('#ssort').value=SF.sort;$('#ssearch').value=SF.q;
+ $$('[data-act=sfilter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===SF.f));
+ const list=group.filter(s=>(SF.key==='all'||s.parts.some(pt=>sameSongKey(songKey(s,pt),SF.key)))&&(!q||(s.t+' '+s.a).toLocaleLowerCase('de').includes(q)));
+ const byTitle=(a,b)=>a.t.localeCompare(b.t,'de');
+ const heading=(name,detail='')=>`<h3 class="grp">${esc(name)}${detail?`<small>${esc(detail)}</small>`:''}</h3>`;
+ let html='',last=null;
+ if(SF.sort==='key'){
+  for(const k of SONG_KEY_ORDER){if(SF.key!=='all'&&!sameSongKey(k,SF.key))continue;const g=list.filter(s=>s.parts.some(pt=>sameSongKey(songKey(s,pt),k))).sort(byTitle);if(g.length)html+=heading(songKeyName(k))+g.map(s=>songCard(s,k)).join('');}
+ }else{
+  list.sort(SF.sort==='title'?byTitle:(a,b)=>songGroup(a)-songGroup(b)||byTitle(a,b));
+  for(const s of list){const g=songGroup(s);if(SF.sort==='source'&&g!==last){html+=heading(...GROUPS[g]);last=g;}html+=songCard(s,SF.key);}
+ }
+ $('#scount').textContent=`${list.length} ${list.length===1?'Lied':'Lieder'}${SF.key==='all'?'':' · '+songKeyName(SF.key)}`;
+ $('#sreset').disabled=SF.f==='all'&&SF.key==='all'&&!SF.q&&SF.sort==='source';
+ $('#songlist').innerHTML=html||'<p class="empty">Keine passenden Lieder. Wähle eine andere Tonart oder setze die Filter zurück.</p>';
+ if(P.id)uiPlaying(P.id,true);
 }
-function songCard(s) {
+function songCard(s, key='all') {
   const parts = s.parts.map((pt, i) => {
+    if(key!=='all'&&!sameSongKey(songKey(s,pt),key))return '';
     const capo = capoFor(pt.ch);
-    return `<div class="part"><div class="pth"><div><b>${esc(pt.s)}</b> <span class="sm">in ${esc(keyLabel(s, pt))}</span></div><button class="mb pago" data-act="pa" data-song="${esc(s.id)}" data-part="${i}" aria-label="${esc(s.t)}, ${esc(pt.s)}: mitspielen"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true">${PLAY}</svg><span>Mitspielen</span></button></div>${chips(pt.f, pt.ch)}<p class="sm">${pt.f.join(' – ')}</p>${capo ? `<p class="sm">Kapo ${capo.capo}: ${capo.shapes.map(c => esc(disp(c))).join(' – ')}</p>` : ''}${pt.x ? `<p class="sm">${fmtX(pt.x)}</p>` : ''}</div>`;
+    return `<div class="part"><div class="pth"><div><b>${esc(pt.s)}</b> <span class="sm">in ${esc(keyLabel(s, pt))}</span></div><button class="mb pago" data-act="pa" data-song="${esc(s.id)}" data-part="${i}" aria-label="${esc(s.t)}, ${esc(pt.s)}: mitspielen"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true">${PLAY}</svg><span>${LYRICS[s.id] ? 'Liedtext mitspielen' : 'Mitspielen'}</span></button></div>${chips(pt.f, pt.ch)}<p class="sm">${pt.f.join(' – ')}</p>${capo ? `<p class="sm">Kapo ${capo.capo}: ${capo.shapes.map(c => esc(disp(c))).join(' – ')}</p>` : ''}${pt.x ? `<p class="sm">${fmtX(pt.x)}</p>` : ''}</div>`;
   }).join('');
   const src = s.src ? `<p class="src">Akkorde: ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.src)}</a>` : esc(s.src)}</p>` : '';
-  return `<article class="song"><h4>${esc(s.t)}</h4><p class="by">${esc(s.a)}, ${s.y}${s.tags.includes('de') ? '<span class="tag">deutsch</span>' : ''}</p>${s.fact ? `<p class="fact">${esc(s.fact)}</p>` : ''}${parts}${src}</article>`;
+  return `<article class="song"><h4>${esc(s.t)}</h4><p class="by">${esc(s.a)}${s.y ? `, ${s.y}` : ''}${s.tags.includes('christmas') ? '<span class="tag">Weihnachtslied</span>' : ''}${LYRICS[s.id] ? '<span class="tag">Text + Akkorde</span>' : ''}${s.tags.includes('de') ? '<span class="tag">deutsch</span>' : ''}</p>${s.fact ? `<p class="fact">${esc(s.fact)}</p>` : ''}${parts}${src}</article>`;
 }
 
 /* ---------- play along ---------- */
@@ -1258,23 +1727,26 @@ const PA = { song: null, mode: 0, lines: [], seq: [], steps: [], rendered: 0, cu
 function openPA(id, part) {
   const s = SONGS.find(x => x.id === id); if (!s) return;
   stop(); lastFocus = document.activeElement;
-  PA.song = s; PA.mode = part;
+  PA.song = s; PA.mode = part; LP.data=LYRICS[id]||null; LP.index=0; LP.finished=false;
   $('#paTitle').textContent = s.t;
   $('#paSub').textContent = `${s.a}, ${s.y}${s.dd ? `, Das Ding ${s.dd}` : ''}`;
   $('#paTempo').textContent = S.paTempo + ' BPM';
   $('#pa').hidden = false; document.body.classList.add('pa-open');
   renderSettings();
-  startPA();
+  if(LP.data) { S.paTempo=LP.data.bpm; $('#paTempo').textContent=S.paTempo+' BPM'; buildLP(); } else startPA();
   const b = $('#pa [data-act=paplay]'); if (b) b.focus({ preventScroll: true });
 }
 function closePA() {
   if ($('#pa').hidden) return;
-  stop(); wakeOff();
+  stop(); wakeOff(); cancelAnimationFrame(LP.raf); LP.data=null;
   $('#pa').hidden = true; document.body.classList.remove('pa-open');
   if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
 function buildPA() {
   const s = PA.song, list = PA.mode < 0 ? s.parts.map((_, i) => i) : [PA.mode], reps = PA.mode < 0 ? 2 : 1;
+  $('#pa').classList.remove('lyric-mode'); $('#lpControls').hidden=true;
+  $('#paSub').textContent = `${s.a}${s.y ? ', '+s.y : ''}${s.dd ? ', Das Ding '+s.dd : ''}`;
+  $('#pa [data-act=paplay]').dataset.label='Start';
   PA.lines = []; PA.seq = [];
   list.forEach(pi => {
     const pt = s.parts[pi];
@@ -1286,7 +1758,8 @@ function buildPA() {
   });
   PA.steps = PA.lines.map((_, li) => PA.seq.filter(x => x.li === li));
   $('#paParts').innerHTML = s.parts.length > 1 ? `<button class="fchip" data-act="papart" data-p="-1" aria-pressed="${PA.mode < 0}">Alle Teile</button>` + s.parts.map((pt, i) => `<button class="fchip" data-act="papart" data-p="${i}" aria-pressed="${PA.mode === i}">${esc(pt.s)}</button>`).join('') : '';
-  const note = s.dd ? `Den Liedtext findest du in Das Ding ${s.dd}. Hier siehst du, wann welcher Akkord kommt.` : 'Hier siehst du, wann welcher Akkord kommt. Liedtexte zeigt die App nicht.';
+  if(LYRICS[s.id]) $('#paParts').innerHTML += '<button class="fchip" data-act="lpview">Text + Akkorde</button>';
+  const note = s.dd ? `Den Liedtext findest du in Das Ding ${s.dd}. Hier siehst du, wann welcher Akkord kommt.` : (LYRICS[s.id] ? 'Akkord-Loop ohne Text. Mit Text + Akkorde wechselst du zur Liedansicht.' : 'Hier siehst du, wann welcher Akkord kommt. Für dieses Lied gibt es keine Liedtextanzeige.');
   $('#paLines').innerHTML = `<p class="sm pa-note">${esc(note)}</p>`;
   PA.rendered = 0; PA.curG = -1; PA.cell = null;
   paEnsure(6);
@@ -1356,9 +1829,52 @@ function startPA() {
     tempoRef: () => S.paTempo, feelRef: () => S.feel, onCount: paCount, onStep: paStep, onBeat: paBeat });
   if (P.id === 'pa') wakeOn();
 }
-function paStopped() { wakeOff(); if (PA.cell) PA.cell.classList.remove('now'); }
+function paStopped() { wakeOff(); if (LP.data) { cancelAnimationFrame(LP.raf); LP.raf=0; lpButtons(); } if (PA.cell) PA.cell.classList.remove('now'); }
 function wakeOn() { try { if (navigator.wakeLock && !PA.wake) navigator.wakeLock.request('screen').then(w => { PA.wake = w; }).catch(() => {}); } catch (e) {} }
 function wakeOff() { try { if (PA.wake) PA.wake.release(); } catch (e) {} PA.wake = null; }
+
+
+/* Public-domain lyric score. Uses the same audio scheduler as the chord trainer. */
+const LP={data:null,seq:[],index:0,finished:false,auto:true,raf:0,stepTime:0,stepDur:0,row:-1,cell:null};
+function lpButtons(){
+  const b=$('#pa [data-act=paplay]'), playing=P.id==='pa';
+  b.dataset.label=LP.finished?'Erneut spielen':LP.index?'Weiter':'Start';
+  b.querySelector('.lbl').textContent=playing?'Pause':b.dataset.label;
+  $('#lpControls [data-act=lpauto]').setAttribute('aria-pressed',String(LP.auto));
+  $('#lpProgress').textContent=LP.finished?'Fertig':`${LP.index+1} / ${LP.seq.length} Akkordwechsel`;
+}
+function buildLP(){
+  const d=LP.data; if(!d)return;
+  $('#pa').classList.add('lyric-mode'); $('#lpControls').hidden=false;
+  $('#paSub').textContent=`${keyName(d.key)} · ${d.meter}/4 · eigene Übefassung`;
+  $('#paParts').innerHTML='<button class="fchip" aria-pressed="true" data-act="lpview">Text + Akkorde</button><button class="fchip" data-act="lpchords">Nur Akkorde · Loop</button>';
+  LP.seq=[]; LP.row=-1; LP.cell=null; let total=0;
+  const rows=d.rows.map((r,ri)=>{let offset=0;const items=r.items.map(x=>{const i=LP.seq.length,c=chordOf(d.key,x.f);LP.seq.push({...x,c,row:ri,offset,beat:total});offset+=x.b;total+=x.b;return `<button class="lp-seg f-${FN[x.f].hue}" data-act="lpseek" data-i="${i}"><strong>${esc(disp(c))} <small>${esc(x.f)}</small></strong><span>${esc(x.text)}</span></button>`;}).join('');return `<div class="lp-row" data-row="${ri}" data-beats="${offset}">${r.label?`<p class="lp-label">${esc(r.label)}</p>`:''}<div class="lp-line">${items}</div></div>`;}).join('');
+  $('#paLines').innerHTML=`<p class="lp-info">Gemeinfreier Liedtext · ${esc(d.author)}<br>Ausgewählte Strophen · eigene vereinfachte Begleitung · Akkord antippen zum Einstieg.</p>${rows}<p class="lp-end">Ende des Liedes</p>`;
+  $('#paSheet').scrollTop=0; lpMark(LP.index,0); lpButtons();
+}
+function lpPosition(st,progress){
+  if(!LP.auto)return;
+  const box=$('#paSheet'), row=$(`.lp-row[data-row="${st.row}"]`);if(!row)return;
+  const next=$(`.lp-row[data-row="${st.row+1}"]`)||$('.lp-end');
+  const frac=Math.min(1,(st.offset+progress*st.b)/+row.dataset.beats);
+  const start=row.offsetTop-Math.min(45,box.clientHeight*.16), end=next.offsetTop-Math.min(45,box.clientHeight*.16);
+  box.scrollTop=Math.max(0, reduceMotion()?start:start+(end-start)*frac);
+}
+function lpMark(i,progress){
+  LP.index=i; const st=LP.seq[i]; if(!st)return;
+  if(LP.cell)LP.cell.classList.remove('current');
+  LP.cell=$(`.lp-seg[data-i="${i}"]`);if(LP.cell)LP.cell.classList.add('current');
+  if(LP.row!==st.row){$$('.lp-row').forEach(e=>{e.classList.toggle('active',+e.dataset.row===st.row);e.classList.toggle('past',+e.dataset.row<st.row);});LP.row=st.row;}
+  paNow(st,LP.seq[Math.min(i+1,LP.seq.length-1)]);lpPosition(st,progress);lpButtons();
+}
+function startLP(){
+  if(LP.finished){LP.index=0;LP.finished=false;buildLP();}
+  const base=LP.index,seq=LP.seq.slice(base); if(!seq.length)return;
+  play({id:'pa',chords:seq.map(x=>x.c),fns:seq.map(x=>x.f),beats:seq.map(x=>x.b),loop:false,follow:false,meter:LP.data.meter,countIn:LP.data.meter,tempoRef:()=>S.paTempo,feelRef:()=>S.feel,onCount:(k,n)=>{lpButtons();$$('#paBeats i').forEach((e,i)=>e.classList.toggle('on',i<=k));$('#lpProgress').textContent=`Einzählen ${k+1} / ${n}`;},onStep:(abs,idx,dur)=>{lpMark(base+abs,0);LP.stepTime=A.ctx.currentTime;LP.stepDur=dur;},onBeat:(abs,k)=>{$$('#paBeats i').forEach((e,i)=>e.classList.toggle('on',i<=k));}});
+  if(P.id!=='pa')return; wakeOn();lpButtons();LP.stepDur=0;
+  const tick=()=>{if(P.id!=='pa'||!LP.data)return;if(LP.stepDur){const f=Math.max(0,Math.min(1,(A.ctx.currentTime-LP.stepTime)/LP.stepDur));lpPosition(LP.seq[LP.index],f);if(f>=1&&LP.index===LP.seq.length-1){LP.finished=true;lpButtons();}}LP.raf=requestAnimationFrame(tick);};LP.raf=requestAnimationFrame(tick);
+}
 
 /* ---------- Quiz ---------- */
 const CONCEPTS = [
@@ -1693,10 +2209,16 @@ document.addEventListener('click', e => {
     case 'crot': rotateCircle(+d.d); break;
     case 'pa': openPA(d.song, +d.part); break;
     case 'paclose': closePA(); break;
-    case 'paplay': if (P.id === 'pa') stop(); else startPA(); break;
+    case 'paplay': if(LP.data) { if(P.id==='pa') stop(); else startLP(); } else if (P.id === 'pa') stop(); else startPA(); break;
+    case 'lprestart': stop(); LP.index=0; LP.finished=false; buildLP(); break;
+    case 'lpauto': LP.auto=!LP.auto; lpButtons(); break;
+    case 'lpseek': if(!LP.data) break; { const active=P.id==='pa'; stop(); LP.index=+d.i; LP.finished=false; lpMark(LP.index,0); lpButtons(); if(active) startLP(); } break;
     case 'papart': PA.mode = +d.p; stop(); startPA(); break;
+    case 'lpview': stop(); LP.data=LYRICS[PA.song.id]||null; LP.index=0; LP.finished=false; buildLP(); break;
+    case 'lpchords': stop(); LP.data=null; LP.finished=false; $('#pa').classList.remove('lyric-mode'); $('#lpControls').hidden=true; startPA(); break;
     case 'patempo': S.paTempo = Math.max(50, Math.min(160, S.paTempo + +d.d)); save(); $('#paTempo').textContent = S.paTempo + ' BPM'; break;
-    case 'sfilter': SF.f = d.f; $$('[data-act=sfilter]').forEach(b => b.setAttribute('aria-pressed', b === el)); renderSongs(); break;
+    case 'sfilter': SF.f = d.f; renderSongs(); break;
+    case 'sreset': Object.assign(SF,{f:'all',q:'',key:'all',sort:'source'}); renderSongs(); break;
     case 'bslot': B.at = +d.i; renderBuilder(); break;
     case 'bfn': B.seq[B.at] = d.fn; B.at = (B.at + 1) % B.seq.length; renderBuilder(); if (P.id === 'build') { const b = $('[data-pid="build"]'); stop(); togglePlay(b); } break;
     case 'qtopic': S.qTopic = d.t; save(); renderQuiz(); break;
@@ -1718,6 +2240,8 @@ let tempoT = 0;
 $('#tempo').addEventListener('input', e => { S.tempo = +e.target.value; $('#tempoOut').textContent = S.tempo + ' BPM'; save(); clearTimeout(tempoT); tempoT = setTimeout(replayIfPlaying, 250); });
 $('#vol').addEventListener('input', e => { S.vol = +e.target.value; if (A.master) A.master.gain.value = S.vol; save(); });
 $('#ssearch').addEventListener('input', e => { SF.q = e.target.value; renderSongs(); });
+$('#skey').addEventListener('change',e=>{SF.key=e.target.value;renderSongs();});
+$('#ssort').addEventListener('change',e=>{SF.sort=e.target.value;renderSongs();});
 document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); if (UNL.tag && !UNL.tag.paused) { try { UNL.tag.pause(); } catch (e) {} } } });
 ['touchend', 'mouseup', 'pointerup', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
 

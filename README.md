@@ -1,4 +1,4 @@
-# Kadenz 2.0 – Akkordtrainer
+# Kadenz 2.1 – Akkordtrainer
 
 Gitarren-App zum Lernen von Tonika, Subdominante und Dominante, mit Beispielsongs aus den Liederbüchern Das Ding 1 bis 4 (Edition DUX). Sie läuft im Browser und lässt sich als Web-App auf dem Handy installieren. Danach funktioniert sie auch offline.
 
@@ -10,7 +10,7 @@ Gitarren-App zum Lernen von Tonika, Subdominante und Dominante, mit Beispielsong
 - **Design:** Nachtmodus standardmäßig aktiv, helles Design oder Systemmodus in den Einstellungen.
 - **Tonarten:** alle Akkorde einer Tonart mit Griffbildern und Kapo-Tipp.
 - **Loops:** typische Akkordfolgen mit passenden Songs.
-- **Songs:** Songs aus Das Ding 1–4 und aktuelle Hits, mit Mitspiel-Ansicht (Einzählen, live mitlaufende Akkorde).
+- **Songs:** Songs aus Das Ding 1–4 und aktuelle Hits sowie sieben Weihnachtslieder; Filter nach Gruppe, Dur-/Moll-Tonart und Suche; Sortierung nach Tonart, Gruppe oder Titel, mit Mitspiel-Ansicht (Einzählen, live mitlaufende Akkorde).
 - **Quiz:** zehn Fragen mit Ton, auch Gehörbildung.
 
 ## Dateien
@@ -55,7 +55,7 @@ Auf dem iPhone spielt die App auch, wenn der Stummschalter an ist. Hörst du nic
 
 ## Updates
 
-Wenn du eine Datei änderst, erhöhe in `sw.js` die Zeile `const VERSION = 'kadenz-v2';`, zum Beispiel auf `kadenz-v3`. Beim nächsten Start mit Internet lädt die App die neuen Dateien. Falls du die Änderung nicht gleich siehst, schließ die App einmal ganz und öffne sie neu.
+Wenn du eine Datei änderst, erhöhe in `sw.js` die Zeile `const VERSION = 'kadenz-v2.1';`, zum Beispiel auf `kadenz-v3`. Beim nächsten Start mit Internet lädt die App die neuen Dateien. Falls du die Änderung nicht gleich siehst, schließ die App einmal ganz und öffne sie neu.
 
 ## Lokal testen
 
@@ -76,3 +76,15 @@ Dann im Browser `http://localhost:8000` öffnen.
 ## Update von Version 1
 
 Ersetze die Dateien im bisherigen Repository, ohne die URL oder den Repository-Namen zu ändern. Die bisherige lokale Einstellung `kadenz:v1` wird weiterhin verwendet. Der neue Lernstand liegt separat unter `kadenz:study:v2`. Nach dem Update die App einmal vollständig schließen und mit Internet erneut öffnen. Die Lernrunden sind lokal, nicht zwischen Geräten synchronisiert. Die Grifferkennung prüft die Auswahl des passenden Diagramms, nicht das tatsächliche Gitarrenspiel per Mikrofon.
+
+### Weihnachtslieder (2.1)
+
+Vereinfachte Akkord-Übefassungen ohne Liedtexte. Bearbeitungen nach [Wikibooks, Mjchael](https://de.wikibooks.org/wiki/Benutzer:Mjchael/Sammlungen/Weihnschtslieder) unter [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/); Tonarten und Akkorddauer teilweise angepasst. Weitere eigene Übefassungen orientieren sich an der [Akkordübersicht](https://chromtuner.com/de/chords/songs/christmas). Der Filter verwendet die hinterlegte Spieltonart bzw. vorhandene Mollkennzeichnung, nicht eine neue Analyse der Originalaufnahmen.
+
+
+## Version 2.2 – Mitspielen mit Text und neuem Homescreen-Icon
+
+- Die sieben Weihnachtslieder enthalten gemeinfreie ausgewählte Strophen (bei Jingle Bells erste Strophe und Refrain) mit eigenen vereinfachten, taktbasierten Gitarrenbegleitungen. Keine Kopie einer Aufnahme oder einer geschützten modernen Bearbeitung. Die Begleitungen sind Übefassungen, keine verbindlichen Notenausgaben; insbesondere Auftakte, Textvarianten und Harmonisierungen können von anderen Fassungen abweichen.
+- Text und farbige Akkorde stehen übereinander. Der Scrollverlauf folgt der Audio-Uhr, der aktuelle Akkord und die Griffe werden gezeigt. Pause setzt beim aktuellen Akkord neu ein (mit Einzählen). Antippen eines Akkords startet an dieser Stelle; mit Auto-Scroll lässt sich das automatische Scrollen deaktivieren. Die frühere Akkord-Loop-Ansicht bleibt vorhanden.
+- Textgrundlagen: traditionelle historische Fassungen, siehe https://de.wikisource.org/wiki/Volkslieder , https://de.wikisource.org/wiki/Weihnachtsgru%C3%9F und https://en.wikisource.org/wiki/Jingle_Bells . Historische Autoren sind jeweils in der Liedansicht genannt. Keine Liedtexte für die übrigen Songs.
+- Neue Icons: Apple Touch 180px, PWA 192/512px, maskable 512px, Favicon. Auf iOS aktualisiert sich ein vorhandenes Homescreen-Icon ggf. erst nach Entfernen und erneutem Hinzufügen über Safari. Lokale Daten zuvor sichern, soweit möglich; nicht die Safari-Websitedaten löschen.
