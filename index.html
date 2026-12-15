@@ -493,7 +493,7 @@ body.pa-open{overflow:hidden}
       <summary>Mitspiel-Einstellungen</summary>
       <div class="pa-option-body"><div id="lpControls" class="lp-controls" hidden><button class="fchip" data-act="lprestart">↺ Anfang</button><button class="fchip" data-act="lpauto" aria-pressed="true">Auto-Scroll</button><output id="lpProgress"></output></div><div class="seg" role="group" aria-label="Spielweise"><button data-act="feel" data-v="strum" aria-pressed="true">Schlagen</button><button data-act="feel" data-v="ballad" aria-pressed="false">Ballade</button><button data-act="feel" data-v="pick" aria-pressed="false">Zupfen</button></div></div>
     </details>
-    <div id="ptMeta"><button class="fchip" data-act="pamute" aria-pressed="true">Ton an</button><span id="ptStatus" role="status">Bereit</span><span style="opacity:.65">v2.4</span><output id="ptTime">0:00</output></div>
+    <div id="ptMeta"><button class="fchip" data-act="pamute" aria-pressed="true">Ton an</button><span id="ptStatus" role="status">Bereit</span><span style="opacity:.65">v2.5</span><output id="ptTime">0:00</output></div>
     <div class="pa-transport"><button class="btn" data-act="paplay" data-pid="pa" data-label="Start" aria-pressed="false"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span class="lbl">Start</span></button><div class="pa-tempo" role="group" aria-label="Tempo"><button class="iconbtn" data-act="patempo" data-d="-4" aria-label="Langsamer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><output id="paTempo">80 BPM</output><button class="iconbtn" data-act="patempo" data-d="4" aria-label="Schneller"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
   </div></div>
 </div>
@@ -561,6 +561,45 @@ body.pa-open>.top,body.pa-open>#main,body.pa-open>.nav{visibility:hidden;pointer
 @media(prefers-color-scheme:light){:root:not([data-theme]),:root[data-theme=system]{--bg:#f8f9fc;--panel:#fff;--panel2:#e8ebf1;--ink:#202636;--mute:#616c7d;--line:#dce1ea;--accent:#4a58ad;--t:#4566c5;--s:#b87916;--d:#bb4b59;--tt:#e8edff;--st:#f8eedb;--dt:#f8e6e9;--finger-ink:#fff}}
 }
 </style>
+<style>
+/* 2.5 — fixed, independent flashcard recall screen. No document scrolling. */
+html.cq-open,body.cq-open{overflow:hidden;overscroll-behavior:none}
+body.cq-open>.top,body.cq-open>#main,body.cq-open>.nav{visibility:hidden;pointer-events:none}
+#cardQuiz{position:fixed;inset:0;z-index:110;isolation:isolate;background:var(--bg);color:var(--ink);height:100%;height:100dvh;max-height:100%;overflow:hidden;box-sizing:border-box;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left));display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;}
+#cardQuiz>header,#cardQuiz>main,#cardQuiz>footer{width:100%;max-width:620px;margin:0 auto;min-height:0;min-width:0;}
+#cardQuiz>header{display:grid;gap:5px;padding:8px 0 7px;border-bottom:1px solid var(--line);}
+.cq-head{display:flex;align-items:center;gap:9px;min-height:44px}.cq-head>div{flex:1}.cq-head h2{font-size:20px}.cq-head .sm{font-size:12px;line-height:1.2}.cq-head .iconbtn{width:auto;padding:0 12px;border-radius:12px;display:inline-flex;gap:5px;font-size:13px;white-space:nowrap;}
+#cqMeta{display:flex;justify-content:space-between;gap:5px;font-size:12px;line-height:1.2;color:var(--mute);font-variant-numeric:tabular-nums;}
+#cardQuiz>main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:12px 0;overflow:hidden;}
+#cqPrompt{display:grid;gap:5px;align-content:center;text-align:center;min-height:66px;}
+#cqPrompt .eyebrow{font-size:11px;line-height:1.25;letter-spacing:.07em;color:var(--mute);}
+#cqPrompt h2{font-size:clamp(20px,5.6vw,29px);line-height:1.16;overflow-wrap:anywhere;}
+#cqBody{min-height:0;display:grid;align-items:stretch;overflow:hidden;}
+#cqBody .answer-grid{margin:0;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;align-content:stretch;}
+#cqBody .answer{min-height:0;min-width:0;height:100%;max-height:none;overflow:hidden;border-radius:13px;touch-action:manipulation;display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(24px,8vw,40px);padding:4px;}
+#cqBody .grip-options .dg{height:100%;max-height:142px;width:auto;max-width:100%;min-height:0;display:block;}
+#cqBody .opt-letter{top:5px;left:8px;line-height:1;font-size:12px;}
+#cqBody .answer.right{border:2px solid #5aa98b;background:var(--panel2)}#cqBody .answer.wrong{border:2px solid var(--d);background:var(--panel2)}
+#cardQuiz>footer{border-top:1px solid var(--line);padding:6px 0 8px;display:grid;gap:6px;background:var(--bg);}
+#cqFeedback{height:46px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;overflow:hidden;}
+#cqFeedbackText{font-size:13px;line-height:1.25;color:var(--mute);overflow-wrap:anywhere;}
+#cqFeedbackText.ok{color:#77c9a6}#cqFeedbackText.bad{color:var(--d)}
+#cqListen{height:44px;min-height:44px;padding:0 10px;font-size:12px;white-space:nowrap;}
+#cqActions{display:grid;gap:5px;grid-template-columns:1fr;}
+#cqActions .btn{min-height:52px;font-size:17px;border-radius:12px;width:100%;touch-action:manipulation;}
+#cqActions .btn:disabled{opacity:.42;cursor:default;}
+#cqBody .cq-summary{display:grid;align-content:center;justify-items:center;gap:10px;text-align:center;padding:8px;overflow:auto;}
+#cqBody .cq-summary .btn{width:min(100%,340px);min-height:44px;}
+#cardQuiz[data-phase=summary] #cqFeedback{display:none;}
+@media (min-width:650px){#cqBody .answer-grid{max-width:520px;width:100%;justify-self:center;}}
+@media(max-height:620px){#cardQuiz>header{padding:3px 0 4px;gap:3px}#cardQuiz>main{padding:6px 0;gap:5px}#cqPrompt{min-height:48px;gap:2px}#cqPrompt h2{font-size:21px}#cardQuiz>footer{padding:3px 0 5px;gap:3px}#cqFeedback{height:44px}#cqActions .btn{min-height:46px}#cqBody .grip-options .dg{max-height:108px}}
+@media(max-height:470px) and (orientation:landscape){#cardQuiz>header,#cardQuiz>main,#cardQuiz>footer{max-width:780px}#cardQuiz>main{grid-template-columns:minmax(135px,1fr) minmax(0,3fr);grid-template-rows:minmax(0,1fr);gap:10px}#cqBody .answer-grid{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}#cqPrompt h2{font-size:19px}#cqPrompt .eyebrow{font-size:10px}#cardQuiz>footer{grid-template-columns:minmax(0,1fr) minmax(140px,30%);align-items:center;gap:8px}#cardQuiz[data-phase=summary]>footer{grid-template-columns:1fr}#cqActions .btn{min-height:44px}#cqBody .grip-options .dg{max-height:120px}}
+</style>
+<section id="cardQuiz" role="dialog" aria-modal="true" aria-labelledby="cqTitle" hidden>
+ <header><div class="cq-head"><button class="iconbtn" data-act="cardclose" aria-label="Zurück zu Karteikarten">‹ Zurück</button><div><h2 id="cqTitle">Vervollständigen</h2><p class="sm" id="cqScope"></p></div><span class="sm" style="font-size:11px">v2.5</span></div><div id="cqMeta"></div><div class="study-progress" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="cqProgress" style="width:0%"></i></div></header>
+ <main><div id="cqPrompt"></div><div id="cqBody"></div></main>
+ <footer><div id="cqFeedback"><div id="cqFeedbackText" role="status" aria-live="polite"></div><button id="cqListen" class="btn ghost" data-act="chord" hidden>▷ Anhören</button></div><div id="cqActions"></div></footer>
+</section>
 <script>
 (() => {
 'use strict';
@@ -2236,6 +2275,7 @@ function quizNext() {
 const ORDER = ['S','T','D','Sp','Tp','Dp'];
 const studySaved = (()=>{try{return JSON.parse(localStorage.getItem('kadenz:study:v2')||'{}')||{}}catch(e){return {}}})();
 const C = Object.assign({mode:'browse',scope:'key',index:0,round:null,rounds:{},mistakes:{},mastered:{}},studySaved.cards||{}, {reveal:false});
+C.mode='browse';
 let W=studySaved.wheel||null;
 function persistStudy(){try{localStorage.setItem('kadenz:study:v2',JSON.stringify({cards:C,wheel:W}))}catch(e){}}
 function applyTheme(){if(S.theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=S.theme;}
@@ -2254,19 +2294,62 @@ function familyDiagram(c,f){return diagram(c,{color:`var(--${FN[f].hue})`,txt:FN
 function cardSolution(a){const c=chordOf(a.k,a.f);return `<div class="card-solution"><div><strong>${esc(disp(c))}</strong><p>${esc(FN[a.f].name)} · ${FN[a.f].rn}</p><p class="sm">${tones(c).map(noteDisp).map(esc).join(' · ')}</p>${button('chord','▷ Anhören',`data-chord="${esc(c)}"`)}</div>${familyDiagram(c,a.f)}</div>`;}
 function optionsFor(a){const correct=chordOf(a.k,a.f);const same=ORDER.map(f=>chordOf(a.k,f)).filter(c=>c!==correct);return shuffle([correct,...shuffle(same).slice(0,3)]);}
 function roundKey(){return C.scope==='all'?'all':S.key;}
-function startCards(onlyWrong=false){let deck=cardDeck();if(onlyWrong)deck=deck.filter(a=>C.mistakes[a.id]);if(!deck.length){toast('Keine offenen Fehler in dieser Auswahl.');return;}C.round={key:S.key,scope:C.scope,queue:deck.map(a=>a.id),total:deck.length,done:[],errors:0,answer:null,opts:null};C.rounds[roundKey()]=C.round;C.reveal=false;C.mode='test';persistStudy();renderCards();}
+function startCards(onlyWrong=false){let deck=cardDeck();if(onlyWrong)deck=deck.filter(a=>C.mistakes[a.id]);if(!deck.length){toast('Keine offenen Fehler in dieser Auswahl.');return;}C.round={key:S.key,scope:C.scope,queue:deck.map(a=>a.id),total:deck.length,done:[],errors:0,answer:null,opts:null};C.rounds[roundKey()]=C.round;C.reveal=false;C.mode='test';persistStudy();if($('#cardQuiz').hidden)openCardQuiz();else renderCardQuiz();}
 function currentRound(){let r=C.rounds[roundKey()];if(!r&&C.round&&C.round.scope===C.scope&&(C.scope==='all'||C.round.key===S.key))r=C.round;if(r){C.rounds[roundKey()]=r;C.round=r;}return r||null;}
 function moveCard(d){if(C.mode!=='browse')return;const deck=cardDeck();C.index=(C.index+d+deck.length)%deck.length;C.reveal=false;persistStudy();renderCards();}
-function answerCard(c){const r=currentRound();if(!r||r.answer||!r.queue.length||!r.opts.includes(c))return;const a=cardById(r.queue[0]),right=chordOf(a.k,a.f),ok=c===right;r.answer={c,ok};if(!ok){r.errors++;C.mistakes[a.id]=(C.mistakes[a.id]||0)+1;delete C.mastered[a.id];}else{delete C.mistakes[a.id];C.mastered[a.id]=true;}persistStudy();renderCards();}
-function nextCard(){const r=currentRound();if(!r||!r.answer)return;const id=r.queue.shift();if(r.answer.ok){if(!r.done.includes(id))r.done.push(id);}else r.queue.splice(Math.min(3,r.queue.length),0,id);r.answer=null;r.opts=null;persistStudy();renderCards();}
+function answerCard(c){const r=currentRound();if(!r||r.answer||!r.queue.length||!r.opts.includes(c))return;const a=cardById(r.queue[0]),right=chordOf(a.k,a.f),ok=c===right;r.answer={c,ok};if(!ok){r.errors++;C.mistakes[a.id]=(C.mistakes[a.id]||0)+1;delete C.mastered[a.id];}else{delete C.mistakes[a.id];C.mastered[a.id]=true;}persistStudy();renderCardQuiz();}
+function nextCard(){const r=currentRound();if(!r||!r.answer)return;const id=r.queue.shift();if(r.answer.ok){if(!r.done.includes(id))r.done.push(id);}else r.queue.splice(Math.min(3,r.queue.length),0,id);r.answer=null;r.opts=null;persistStudy();renderCardQuiz();}
 function answerOptions(options,correct,chosen,act,grips=false){return `<div class="answer-grid ${grips?'grip-options':''}">${options.map((c,i)=>`<button class="answer ${chosen!==null?(c===correct?'right':c===chosen?'wrong':''):''}" data-act="${act}" data-c="${esc(c)}" ${chosen!==null?'disabled':''} aria-label="${grips?'Griff '+(i+1):esc(disp(c))}">${grips?`<span class="opt-letter">${'ABCD'[i]}</span>${diagram(c)}`:esc(disp(c))}</button>`).join('')}</div>`;}
 function renderCards(){const el=$('#cardsView'),deck=cardDeck();const wrong=deck.filter(a=>C.mistakes[a.id]).length,known=deck.filter(a=>C.mastered[a.id]).length;
-  let h=intro('02','Karteikarten','Gleiche Reihenfolge für jede Tonart. Erst die Funktionen, dann die Gitarrengriffe.')+segStudy('cardmode',[['browse','Lernen'],['test','Vervollständigen']],C.mode)+segStudy('cardscope',[['key','Gewählte Tonart'],['all','Alle 12 Tonarten']],C.scope)+`<div class="study-meta"><span>${known} / ${deck.length} sicher</span><span>${wrong} zur Wiedervorlage</span></div>`;
-  if(C.mode==='browse'){C.index=Math.max(0,Math.min(C.index,deck.length-1));const a=deck[C.index];h+=`<div class="study-progress"><i style="width:${100*(C.index+1)/deck.length}%"></i></div><div class="study-meta"><span>Karte ${C.index+1} / ${deck.length}</span><span>${esc(keyName(a.k))}</span></div><article class="flash" id="swipeCard" tabindex="0" aria-label="Karte; Pfeiltasten zum Blättern"><div class="eyebrow">${cardTag(a)}</div><h2>${esc(cardQuestion(a))}</h2>${C.reveal?cardSolution(a):'<div class="recall-mark">?</div><p class="sm">Versuche, die Antwort zuerst selbst zu finden.</p>'}${button('cardflip',C.reveal?'Antwort verdecken':'Antwort aufdecken','','primary')}</article><div class="study-nav">${button('cardmove','‹ Zurück','data-d="-1"')}<span class="sm">← weiter · zurück →</span>${button('cardmove','Weiter ›','data-d="1"')}</div>`;}
-  else{const r=currentRound();if(!r){h+=`<div class="flash"><div class="eyebrow">Aktiv abrufen</div><h2>${deck.length} Karten</h2><p>Ergänze die fehlenden Akkorde und erkenne die richtigen Griffe. Fehler erscheinen nach bis zu drei anderen Karten erneut.</p>${button('cardstart','Training starten','','primary')}${wrong?button('cardretry','Nur Wiedervorlagen'):''}</div>`;}
-    else if(!r.queue.length){h+=`<div class="flash"><div class="eyebrow">Runde abgeschlossen</div><h2>${r.done.length} / ${r.total} geschafft</h2><p>${r.errors} Fehlversuche · alle Karten am Ende korrekt beantwortet.</p>${button('cardstart','Neue Runde','','primary')}</div>`;}
-    else {const a=cardById(r.queue[0]),correct=chordOf(a.k,a.f);if(!r.opts){r.opts=optionsFor(a);persistStudy();}h+=`<div class="study-progress"><i style="width:${100*r.done.length/r.total}%"></i></div><div class="study-meta"><span>${r.done.length} / ${r.total} geschafft</span><span>${r.errors} Fehlversuche</span></div><article class="flash test-card"><div class="eyebrow">${esc(keyName(a.k))} · ${cardTag(a)}</div><h2>${esc(cardQuestion(a))}</h2>${answerOptions(r.opts,correct,r.answer?r.answer.c:null,'cardanswer',a.kind==='grip')}${r.answer?`<div class="feedback ${r.answer.ok?'ok':'bad'}" role="status">${r.answer.ok?'Richtig!':'Noch nicht – diese Karte kommt erneut.'} ${esc(disp(correct))}</div>${cardSolution(a)}${button('cardnext','Weiter ›','','primary')}`:''}</article><div class="study-nav">${button('cardstart','Runde neu starten')}${wrong?button('cardretry','Nur Wiedervorlagen'):''}</div>`;}}
+  let h=intro('02','Karteikarten','Gleiche Reihenfolge für jede Tonart. Erst die Funktionen, dann die Gitarrengriffe.')+segStudy('cardscope',[['key','Gewählte Tonart'],['all','Alle 12 Tonarten']],C.scope)+`<div class="study-meta"><span>${known} / ${deck.length} sicher</span><span>${wrong} zur Wiedervorlage</span></div>`;
+  const r=currentRound();h+=`<div class="study-nav" style="margin-bottom:14px">${button('cardopen',r&&r.queue.length?'Vervollständigen · fortsetzen ›':'Vervollständigen ›','','primary')}${wrong?button('cardopenwrong','Wiedervorlagen'):''}</div>${r&&r.queue.length?`<div class="study-nav" style="margin-bottom:10px">${button('cardrestart','Neue Runde')}</div>`:''}`;
+  C.index=Math.max(0,Math.min(C.index,deck.length-1));const a=deck[C.index];h+=`<div class="study-progress"><i style="width:${100*(C.index+1)/deck.length}%"></i></div><div class="study-meta"><span>Karte ${C.index+1} / ${deck.length}</span><span>${esc(keyName(a.k))}</span></div><article class="flash" id="swipeCard" tabindex="0" aria-label="Karte; Pfeiltasten zum Blättern"><div class="eyebrow">${cardTag(a)}</div><h2>${esc(cardQuestion(a))}</h2>${C.reveal?cardSolution(a):'<div class="recall-mark">?</div><p class="sm">Versuche, die Antwort zuerst selbst zu finden.</p>'}${button('cardflip',C.reveal?'Antwort verdecken':'Antwort aufdecken','','primary')}</article><div class="study-nav">${button('cardmove','‹ Zurück','data-d="-1"')}<span class="sm">← weiter · zurück →</span>${button('cardmove','Weiter ›','data-d="1"')}</div>`;
   el.innerHTML=h;
+}
+let cqHistory=false;
+function openCardQuiz(fromHash=false){
+  if(!$('#cardQuiz').hidden)return;
+  stop();closeSheets();C.mode='test';
+  $('#cardQuiz').hidden=false;document.body.classList.add('cq-open');document.documentElement.classList.add('cq-open');
+  for(const node of [$('.top'),$('#main'),$('.nav')])node.inert=true;
+  if(!fromHash&&location.hash!=='#cards-test'){cqHistory=location.hash==='#cards';location.hash='cards-test';}
+  else if(fromHash)cqHistory=false;
+  renderCardQuiz();$('#cardQuiz [data-act=cardclose]').focus({preventScroll:true});
+}
+function closeCardQuiz(fromHash=false){
+  if($('#cardQuiz').hidden)return;
+  stop();$('#cardQuiz').hidden=true;document.body.classList.remove('cq-open');document.documentElement.classList.remove('cq-open');
+  for(const node of [$('.top'),$('#main'),$('.nav')])node.inert=false;
+  C.mode='browse';persistStudy();renderCards();
+  const back=$('#cardsView [data-act=cardopen]');if(back)back.focus({preventScroll:true});
+  if(!fromHash&&location.hash==='#cards-test'){
+    if(cqHistory)history.back();else history.replaceState(null,'','#cards');
+  }
+  cqHistory=false;
+}
+function renderCardQuiz(){
+  const screen=$('#cardQuiz'),r=currentRound(),deck=cardDeck(),wrong=deck.filter(a=>C.mistakes[a.id]).length;
+  const scope=C.scope==='all'?'Alle 12 Tonarten':keyName(S.key);$('#cqScope').textContent=scope;
+  const complete=r&&!r.queue.length, active=r&&!complete;
+  screen.dataset.phase=active?'question':'summary';
+  const percent=r?Math.round(100*r.done.length/r.total):0;
+  $('#cqProgress').style.width=percent+'%';$('#cqProgress').parentElement.setAttribute('aria-valuenow',percent);
+  $('#cqMeta').innerHTML=`<span>${r?r.done.length:0} / ${r?r.total:deck.length} geschafft</span><span>${r?r.errors:0} ${r&&r.errors===1?'Fehlversuch':'Fehlversuche'}</span>`;
+  const feedback=$('#cqFeedbackText'),listen=$('#cqListen');feedback.className='';listen.hidden=true;
+  if(!active){
+    $('#cqPrompt').innerHTML=`<div class="eyebrow">${complete?'Runde abgeschlossen':'Aktiv abrufen'}</div><h2>${complete?`${r.done.length} / ${r.total} geschafft`:`${deck.length} Karten`}</h2>`;
+    $('#cqBody').innerHTML=`<div class="cq-summary"><p>${complete?`${r.errors} Fehlversuche · alle Karten am Ende korrekt beantwortet.`:'Ergänze die Akkorde und erkenne die Griffe. Fehler werden erneut vorgelegt.'}</p>${wrong?button('cardretry','Nur Wiedervorlagen'):''}</div>`;
+    $('#cqActions').innerHTML=button('cardstart',complete?'Neue Runde':'Training starten','','primary');return;
+  }
+  const a=cardById(r.queue[0]),correct=chordOf(a.k,a.f);
+  if(!r.opts){r.opts=optionsFor(a);persistStudy();}
+  $('#cqPrompt').innerHTML=`<div class="eyebrow">${esc(keyName(a.k))} · ${cardTag(a)}</div><h2>${esc(cardQuestion(a))}</h2>`;
+  $('#cqBody').innerHTML=answerOptions(r.opts,correct,r.answer?r.answer.c:null,'cardanswer',a.kind==='grip');
+  // Accessible labels for unsolved grip options must not reveal their chord names.
+  if(a.kind==='grip'&&!r.answer)$('#cqBody').querySelectorAll('svg.dg').forEach(svg=>{svg.removeAttribute('aria-label');svg.setAttribute('aria-hidden','true');});
+  feedback.textContent=r.answer?(r.answer.ok?'Richtig! ':'Noch nicht – kommt erneut. ')+disp(correct):'Wähle eine Antwort.';
+  if(r.answer){feedback.className=r.answer.ok?'ok':'bad';listen.hidden=false;listen.dataset.chord=correct;}
+  $('#cqActions').innerHTML=`<button class="btn primary" data-act="cardnext" ${r.answer?'':'disabled'}>Weiter ›</button>`;
 }
 /* Circle game: fill both rings, then reconstruct a key's six functions and grips. */
 function slotChord(slot){const [ring,i]=slot.split(':');const k=KEYS[+i];return ring==='m'?k.notes[5]+'m':k.id;}
@@ -2310,6 +2393,7 @@ function setKey(k) { if (!KEY[k] || k === S.key) return; stop(); S.key = k; C.in
 const VIEWS = ['learn', 'cards', 'wheel', 'keys', 'loops', 'songs', 'quiz'];
 function go(tab, fromHash) {
   if (!VIEWS.includes(tab)) tab = 'learn';
+  if(tab!=='cards'&&!$('#cardQuiz').hidden)closeCardQuiz(true);
   const changed = S.tab !== tab;
   if (changed) stop();
   S.tab = tab; document.body.dataset.tab = tab;
@@ -2326,6 +2410,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
   if (!$('#pa').hidden && !$('#pa').contains(el)) { e.preventDefault(); return; }
+  if (!$('#cardQuiz').hidden && !$('#cardQuiz').contains(el)) { e.preventDefault(); return; }
   const d = el.dataset;
   switch (d.act) {
     case 'tab': closeSheets(); go(d.tab); break;
@@ -2339,7 +2424,11 @@ document.addEventListener('click', e => {
     case 'names': S.names = d.v; save(); renderSettings(); renderKeyed(); renderSongs(); if (!Q.active || Q.done) renderQuiz(); break;
     case 'lefty': S.lefty = d.v === '1'; save(); renderSettings(); renderKeys(); fillDyn(); if(S.tab==='cards')renderCards(); if(S.tab==='wheel')renderWheel(); break;
     case 'theme': S.theme=d.v; save(); renderSettings(); break;
-    case 'cardmode': C.mode=d.v; persistStudy(); renderCards(); break;
+    case 'cardmode': if(d.v==='test')openCardQuiz();else closeCardQuiz(); break;
+    case 'cardopen': openCardQuiz(); break;
+    case 'cardopenwrong': startCards(true); break;
+    case 'cardrestart': if(confirm('Die laufende Runde neu starten? Dein bisheriger Lernstand bleibt erhalten.'))startCards(); break;
+    case 'cardclose': closeCardQuiz(); break;
     case 'cardscope': C.scope=d.v; C.index=0; C.reveal=false; persistStudy(); renderCards(); break;
     case 'cardmove': moveCard(+d.d); break;
     case 'cardflip': C.reveal=!C.reveal; renderCards(); break;
@@ -2380,7 +2469,7 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (!$('#pa').hidden) { closePA(); return; } closeSheets(); return; }
+  if (e.key === 'Escape') { if (!$('#cardQuiz').hidden) { closeCardQuiz(); return; } if (!$('#pa').hidden) { closePA(); return; } closeSheets(); return; }
   if (S.tab === 'quiz' && Q.active && !Q.done && /^[1-4]$/.test(e.key) && !e.target.closest('input')) {
     const q = Q.list[Q.i], i = +e.key - 1;
     if (q && !q.answered && q.options[i]) answerQ(i);
@@ -2401,8 +2490,9 @@ function start(data) {
   if (data.key && KEY[data.key]) S.key = data.key;
   renderSettings(); renderKeyed(); renderSongs(); wireCircle();
   const h = (location.hash || '').slice(1);
-  go(VIEWS.includes(h) ? h : (VIEWS.includes(data.tab) ? data.tab : 'learn'), true);
-  window.addEventListener('hashchange', () => { const x = location.hash.slice(1); if (VIEWS.includes(x)) go(x, true); });
+  go(h==='cards-test'?'cards':VIEWS.includes(h) ? h : (VIEWS.includes(data.tab) ? data.tab : 'learn'), true);
+  if(h==='cards-test')openCardQuiz(true);
+  window.addEventListener('hashchange', () => { const x=location.hash.slice(1); if(x==='cards-test'){if(S.tab!=='cards')go('cards',true);openCardQuiz(true);}else{if(!$('#cardQuiz').hidden)closeCardQuiz(true);if(VIEWS.includes(x))go(x,true);} });
   try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ tab: S.tab, key: S.key })); } catch (e) {}
 }
 const hot = window.claude && window.claude.hot;

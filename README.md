@@ -99,3 +99,7 @@ Update: Alle Dateien im bisherigen Repository ersetzen. App vollständig schlie�
 ## Version 2.4 – getrennte Mitspiel-Bedienung
 
 Der scrollende Text-/Akkordbereich hat keine Außenpolsterung mehr, die ihn über die Bedienelemente schieben könnte. Der zusätzliche Scrollraum liegt im Inhalt. Play/Pause und Tempo befinden sich in einer eigenen festen unteren Leiste. Spielweise, Neustart und Auto-Scroll sind in den Mitspiel-Einstellungen erreichbar. Die App-Navigation ist während des Mitspielens ausgeblendet und deaktiviert; das X oben schließt die Ansicht. Textstellen können bei pausierter Wiedergabe als Einstieg ausgewählt werden, nicht versehentlich während des Spielens. Der Cache ist auf v2.4 aktualisiert; bestehende Speicherstände bleiben unverändert.
+
+## Version 2.5 – Vollbild-Karteikartenquiz
+
+„Vervollständigen“ öffnet eine eigene Vollbildansicht innerhalb der PWA. Die Frage und die vier Antwortfelder stehen in einem festen Raster; Rückmeldung, Anhören und Weiter befinden sich in einem festen unteren Bereich. Die normale Kartenansicht und die Hauptnavigation bleiben beim Quiz ausgeblendet. Zurück (oder Browser-Zurück) schließt das Quiz; die laufende Runde samt Antwort und Wiedervorlagen bleibt gespeichert. Die Tonart bzw. der Umfang wird vor dem Öffnen im Kartenreiter gewählt. Im Quiz erscheint v2.5. Der Cache wurde aktualisiert, die lokalen Speicherschlüssel bleiben gleich.
