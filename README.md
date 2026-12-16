@@ -103,3 +103,7 @@ Der scrollende Text-/Akkordbereich hat keine Außenpolsterung mehr, die ihn übe
 ## Version 2.5 – Vollbild-Karteikartenquiz
 
 „Vervollständigen“ öffnet eine eigene Vollbildansicht innerhalb der PWA. Die Frage und die vier Antwortfelder stehen in einem festen Raster; Rückmeldung, Anhören und Weiter befinden sich in einem festen unteren Bereich. Die normale Kartenansicht und die Hauptnavigation bleiben beim Quiz ausgeblendet. Zurück (oder Browser-Zurück) schließt das Quiz; die laufende Runde samt Antwort und Wiedervorlagen bleibt gespeichert. Die Tonart bzw. der Umfang wird vor dem Öffnen im Kartenreiter gewählt. Im Quiz erscheint v2.5. Der Cache wurde aktualisiert, die lokalen Speicherschlüssel bleiben gleich.
+
+### Version 2.7 – globaler Lautlosmodus
+
+Der App-Ton ist bei erstmaliger Verwendung dieser Version ausgeschaltet und lässt sich über das Lautsprechersymbol, die Einstellungen, das Vollbild-Karteikartenquiz oder den Mitspielmodus umschalten. Die Einstellung wird lokal gespeichert. Lautlos öffnet keinen AudioContext und startet keine stummen Medien. Der Mitspielmodus und visuelle Loops laufen unabhängig von Audio weiter. Mix-Quizrunden enthalten lautlos keine Hörfragen; Gehörbildung benötigt eingeschalteten Ton. Im Tonmodus wird, soweit unterstützt, eine Ambient-Audiosession verwendet; der Hardware-Lautlosschalter kann die Klänge deshalb stummschalten. Eine echte Spotify-/iOS-Prüfung steht aus.
