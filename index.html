@@ -33,7 +33,7 @@ a{color:inherit;text-underline-offset:3px}
 .mute,.sm{color:var(--mute)}.sm{font-size:14.5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>.sound-switch{flex:none}.sound-switch svg{width:20px;height:20px}.sound-switch[aria-pressed=false]{color:var(--mute)}.sound-switch[aria-pressed=true]{color:var(--accent)}.top .wrap{gap:7px}.cq-head .sound-switch{padding:0;width:39px;justify-content:center}body[data-silent=true] #cqListen{visibility:hidden}body[data-silent=true] [data-act=soundtest]{opacity:.5}@media(max-width:380px){.top .brand svg{display:none}.top .pill{padding:0 9px}.top .wrap{gap:5px}.cq-head h2{font-size:17px}} </style>
+<style>.sound-switch{flex:none}.sound-switch svg{width:20px;height:20px}.sound-switch[aria-pressed=false]{color:var(--mute)}.sound-switch[aria-pressed=true]{color:var(--accent)}.top .wrap{gap:7px}.cq-head .sound-switch{padding:0;width:39px;justify-content:center}body[data-silent=true] #cqListen{visibility:hidden}@media(max-width:380px){.top .brand svg{display:none}.top .pill{padding:0 9px}.top .wrap{gap:5px}.cq-head h2{font-size:17px}} </style>
 </head>
 <body data-tab="learn">
 
@@ -445,13 +445,16 @@ body[data-tab=songs] #keyPill,body[data-tab=quiz] #keyPill{display:none}
   <div class="shh"><h2 id="setTitle">Einstellungen</h2><button class="iconbtn" data-act="close" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
   <div class="srow2"><span>Design</span><div class="seg" aria-label="Design"><button data-act="theme" data-v="dark">Nacht</button><button data-act="theme" data-v="light">Hell</button><button data-act="theme" data-v="auto">System</button></div></div>
   <div class="srow2"><span>App-Ton</span><button class="btn ghost" id="soundSetting" data-act="soundtoggle" aria-pressed="false">Lautlos</button></div>
-  <p class="sm">Lautlos: keine Audio-Engine, kein Metronom, keine Hörproben. Mitspielen und visuelles Lernen funktionieren weiter. Ideal, wenn du nebenbei Spotify hörst. Bei Ton an kann der iPhone-Lautlosschalter die Gitarrenklänge stummschalten.</p>
+  <p class="sm">Lautlos: keine Audioausgabe; Spotify kann ungestört weiterlaufen. Text, Akkorde und visuelle Übungen laufen weiter.</p>
+  <div class="srow2"><span>Bei Ton an</span><div class="seg" role="group" aria-label="Audioausgabe"><button data-act="soundmode" data-v="playback">Normal</button><button data-act="soundmode" data-v="ambient">Mischen</button></div></div>
+  <p class="sm" id="soundModeHint"></p>
   <div class="srow2"><span>Hörprobe</span><button class="btn ghost" data-act="soundtest">Ton testen</button></div>
+  <p class="sm" id="soundDiagnostic" role="status">Der Tontest spielt einen G-Dur-Akkord; er schaltet bei Bedarf den Ton ein.</p>
   <label class="srow2" for="vol"><span>Lautstärke</span><input type="range" id="vol" min="0" max="1" step="0.05" value="0.8"></label>
   <div class="srow2"><span>Notennamen</span><div class="seg" role="group" aria-label="Notennamen"><button data-act="names" data-v="intl" aria-pressed="true">International</button><button data-act="names" data-v="de" aria-pressed="false">Deutsch (H)</button></div></div>
   <p class="sm">International heißt es B und B♭, wie in Das Ding. Deutsch heißt es H und B, und Tonarten lauten dann zum Beispiel Es-Dur statt E♭-Dur.</p>
   <div class="srow2"><span>Griffbilder</span><div class="seg" role="group" aria-label="Griffbilder"><button data-act="lefty" data-v="0" aria-pressed="true">Rechtshänder</button><button data-act="lefty" data-v="1" aria-pressed="false">Linkshänder</button></div></div>
-  <div><button class="btn ghost" data-act="resetbest">Quiz-Bestwerte zurücksetzen</button></div><p class="sm">Kadenz v2.7</p>
+  <div><button class="btn ghost" data-act="resetbest">Quiz-Bestwerte zurücksetzen</button></div><p class="sm">Kadenz v2.8</p>
 </div>
 <style>
 body.pa-open{overflow:hidden}
@@ -524,7 +527,7 @@ body.pa-open{overflow:hidden}
       <summary>Mitspiel-Einstellungen</summary>
       <div class="pa-option-body"><div id="lpControls" class="lp-controls" hidden><button class="fchip" data-act="lprestart">↺ Anfang</button><button class="fchip" data-act="lpauto" aria-pressed="true">Auto-Scroll</button><output id="lpProgress"></output></div><div class="seg" role="group" aria-label="Spielweise"><button data-act="feel" data-v="strum" aria-pressed="true">Schlagen</button><button data-act="feel" data-v="ballad" aria-pressed="false">Ballade</button><button data-act="feel" data-v="pick" aria-pressed="false">Zupfen</button></div></div>
     </details>
-    <div id="ptMeta"><button class="fchip" data-act="pamute" aria-pressed="false">Lautlos</button><span id="ptStatus" role="status">Bereit</span><span style="opacity:.65">v2.7</span><output id="ptTime">0:00</output></div>
+    <div id="ptMeta"><button class="fchip" data-act="pamute" aria-pressed="false">Lautlos</button><span id="ptStatus" role="status">Bereit</span><span style="opacity:.65">v2.8</span><output id="ptTime">0:00</output></div>
     <div class="pa-transport"><button class="btn" data-act="paplay" data-pid="pa" data-label="Start" aria-pressed="false"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span class="lbl">Start</span></button><div class="pa-tempo" role="group" aria-label="Tempo"><button class="iconbtn" data-act="patempo" data-d="-4" aria-label="Langsamer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><output id="paTempo">80 BPM</output><button class="iconbtn" data-act="patempo" data-d="4" aria-label="Schneller"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
   </div></div>
 </div>
@@ -649,12 +652,13 @@ const S = {
   best: saved.best || {}, qTopic: saved.qTopic || 'mix', qLevel: saved.qLevel === 'pro' ? 'pro' : 'basic', tab: '',
   theme: ['dark','light','auto'].includes(saved.theme) ? saved.theme : 'dark',
   sound: saved.sound === true,
+  soundMode: saved.soundMode === 'ambient' ? 'ambient' : 'playback',
   paTempo: typeof saved.paTempo === 'number' ? saved.paTempo : 80,
   lexRoot: saved.lexRoot || (saved.key || 'G'), lexFamily: ['all','basic','color'].includes(saved.lexFamily) ? saved.lexFamily : 'all',
   lexMode: ['both','open','barre'].includes(saved.lexMode) ? saved.lexMode : 'both'
 };
 function save() {
-  try { localStorage.setItem('kadenz:v1', JSON.stringify({ key: S.key, names: S.names, lefty: S.lefty, vol: S.vol, tempo: S.tempo, feel: S.feel, best: S.best, qTopic: S.qTopic, qLevel: S.qLevel, paTempo: S.paTempo, theme: S.theme, sound: S.sound, lexRoot: S.lexRoot, lexFamily: S.lexFamily, lexMode: S.lexMode })); } catch (e) {}
+  try { localStorage.setItem('kadenz:v1', JSON.stringify({ key: S.key, names: S.names, lefty: S.lefty, vol: S.vol, tempo: S.tempo, feel: S.feel, best: S.best, qTopic: S.qTopic, qLevel: S.qLevel, paTempo: S.paTempo, theme: S.theme, sound: S.sound, soundMode: S.soundMode, lexRoot: S.lexRoot, lexFamily: S.lexFamily, lexMode: S.lexMode })); } catch (e) {}
 }
 
 /* ---------- music theory ---------- */
@@ -1423,6 +1427,8 @@ function releaseAudio(){
   try{hush();}catch(e){}
   A.ctx=null; A.bus=null; A.master=null; A.cache.clear(); A.all.clear(); A.voices=Array(6).fill(null);
   try{const closing=ctx.close(); if(closing&&closing.catch)closing.catch(()=>{});}catch(e){}
+  // Release the explicit playback category once there is no app audio.
+  try { if(navigator.audioSession) navigator.audioSession.type='auto'; } catch(e) {}
 }
 function idleAudio(){
   clearTimeout(audioIdleTimer);
@@ -1431,17 +1437,31 @@ function idleAudio(){
 function unlockAudio(){
   if(!S.sound||!A.ctx)return;
   clearTimeout(audioIdleTimer);
-  if(A.ctx.state!=='running')try{A.ctx.resume().catch(()=>{});}catch(e){}
+  const ctx=A.ctx;
+  if(ctx.state!=='running'&&ctx.state!=='closed'){
+    // Safari can report "interrupted" as well as "suspended". Resume directly
+    // inside the user gesture, including retries after a previous blocked promise.
+    try{
+      const pending=ctx.resume();
+      if(pending&&pending.catch)pending.catch(()=>{});
+    }catch(e){}
+  }
 }
 function audioInit() {
   if (!S.sound) return false;
   clearTimeout(audioIdleTimer);
+  if (A.ctx&&A.ctx.state==='closed') releaseAudio();
   if (A.ctx) { unlockAudio(); return true; }
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return false;
-  try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {}
+  // Normal playback is deliberate and can interrupt Spotify. Ambient is the
+  // optional mixing mode and respects the iPhone hardware silent switch.
+  try { if (navigator.audioSession) navigator.audioSession.type = S.soundMode; } catch (e) {}
   let ctx;
-  try { ctx = new AC(); } catch (e) { return false; }
+  try {
+    ctx = new AC();
+    A.ctx=ctx;
+    unlockAudio();
   const bus = ctx.createGain();
   const low = ctx.createBiquadFilter(); low.type = 'peaking'; low.frequency.value = 105; low.Q.value = 1.2; low.gain.value = 3.5;
   const mid = ctx.createBiquadFilter(); mid.type = 'peaking'; mid.frequency.value = 240; mid.Q.value = 1.4; mid.gain.value = 2;
@@ -1455,9 +1475,13 @@ function audioInit() {
   bus.connect(low); low.connect(mid); mid.connect(tame);
   tame.connect(dry); tame.connect(verb); verb.connect(wet);
   dry.connect(master); wet.connect(master); master.connect(comp); comp.connect(ctx.destination);
-  A.ctx = ctx; A.bus = bus; A.master = master;
-  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  A.bus = bus; A.master = master;
   return true;
+  } catch(e) {
+    if(A.ctx)releaseAudio();
+    else try{if(navigator.audioSession)navigator.audioSession.type='auto';}catch(_){}
+    return false;
+  }
 }
 function impulse(ctx, secs) {
   const sr = ctx.sampleRate, len = Math.floor(sr * secs), b = ctx.createBuffer(2, len, sr);
@@ -1556,12 +1580,22 @@ const FEELS = {
   pick: [0, 1, 2, 3, 4, 5, 6, 7].map(n => ({ b: n / 2, k: 'pick', n, v: n === 0 ? 1 : n === 4 ? 0.85 : 0.72 }))
 };
 const P = { id: null, token: 0, timer: 0, raf: 0, q: [], last: null };
-function toastNoSound() { toast('In diesem Browser gibt es leider keinen Ton.'); }
+function toastNoSound() { toast('Audio konnte nicht gestartet werden. Ton testen in den Einstellungen.'); }
+function audioHint(){
+  if(S.vol===0)return 'App-Lautstärke steht auf 0.';
+  if(S.soundMode==='ambient')return 'Bei Mischen: iPhone-Lautlosschalter ausschalten.';
+  return 'Medienlautstärke und Bluetooth-Ausgabe prüfen.';
+}
+function audioDiagnostic(ctx){
+  if(!S.sound)return 'Lautlos – Audio deaktiviert.';
+  if(!ctx||A.ctx!==ctx||ctx.state!=='running')return 'Audio nicht gestartet. Bitte erneut auf Ton testen tippen.';
+  return 'Audio-Engine läuft. Nichts gehört? '+audioHint();
+}
 function play(o) {
   stop();
   const audible=S.sound && audioInit();
   if(S.sound&&!audible)toastNoSound();
-  if(audible)unlockAudio();
+  if(!S.sound)toast('Lautlos · Ton über das Lautsprechersymbol einschalten.');
   const ctx=A.ctx;
   const clock=()=>audible?ctx.currentTime:performance.now()/1000;
   const spbOf = () => 60 / ((o.tempoRef ? o.tempoRef() : o.tempo) || S.tempo);
@@ -1601,7 +1635,7 @@ function play(o) {
     P.raf = requestAnimationFrame(frame);
   };
   P.raf = requestAnimationFrame(frame);
-  setTimeout(() => { if (audible && tok === P.token && A.ctx && A.ctx.state !== 'running') toast('Kein Ton? Tipp noch einmal auf Abspielen.'); }, 1200);
+  setTimeout(() => { if (audible && tok === P.token && A.ctx && A.ctx.state !== 'running') toast('Audio blockiert. Stoppen und erneut auf Abspielen tippen.'); }, 1200);
 }
 function stop() {
   const was = P.id;
@@ -1643,7 +1677,14 @@ function replayIfPlaying() {
 }
 function playChord(name, el) {
   stop();
-  if(S.sound){if(audioInit()){unlockAudio();strum(voicing(name),A.ctx.currentTime+0.03,'down',1);idleAudio();}else toastNoSound();}
+  if(S.sound){
+    if(audioInit()){
+      const ctx=A.ctx;
+      try{strum(voicing(name),ctx.currentTime+0.05,'down',1);}catch(e){toastNoSound();releaseAudio();}
+      idleAudio();
+      setTimeout(()=>{if(S.sound&&A.ctx===ctx&&ctx.state!=='running')toast('Audio blockiert. Tippe erneut auf den Akkord oder teste den Ton.');},900);
+    }else toastNoSound();
+  } else if(el)toast('Lautlos · Ton über das Lautsprechersymbol einschalten.');
   if (el) {
     el.classList.add('hot');
     const tr = el.closest('#trio'); if (tr) tr.classList.add('live');
@@ -2138,7 +2179,7 @@ function ptStatus(){
 }
 function ptAudioInit(){
   PT.audioReady=false;if(!S.sound)return;
-  try { PT.audioReady=audioInit(); if(PT.audioReady)unlockAudio(); } catch(e){PT.audioReady=false;}
+  try { PT.audioReady=audioInit(); } catch(e){PT.audioReady=false;}
 }
 function ptAudio(now,beat){
   if(!S.sound||!PT.audioReady||!A.ctx||A.ctx.state!=='running'){PT.audioCursor=beat;return;}
@@ -2198,22 +2239,58 @@ function syncSoundUI(){
   const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>'+ (S.sound?'<path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>':'<path d="m16 9 6 6m0-6-6 6"/>')+'</svg>';
   $$('.sound-switch').forEach(b=>{b.innerHTML=icon;b.setAttribute('aria-pressed',String(S.sound));b.setAttribute('aria-label',S.sound?'Ton ausschalten':'Ton einschalten');b.title=S.sound?'Ton an':'Lautlos';});
   const setting=$('#soundSetting');setting.textContent=S.sound?'Ton an':'Lautlos';setting.setAttribute('aria-pressed',String(S.sound));
-  $('[data-act=soundtest]').disabled=!S.sound;
-  $('#vol').disabled=!S.sound;
+  $('[data-act=soundtest]').disabled=false;
+  $('#vol').disabled=false;
+  $$('[data-act=soundmode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.soundMode)));
+  $('#soundModeHint').textContent=S.soundMode==='playback'?'Normal: Gitarrenton auch bei iPhone-Lautlosschalter (sofern unterstützt). Andere Musik kann unterbrochen werden.':'Mischen: Gitarrenton und Spotify können gleichzeitig laufen. Der iPhone-Lautlosschalter kann Kadenz stummschalten.';
   const m=$('[data-act=pamute]');m.textContent=S.sound?'Ton an':'Lautlos';m.setAttribute('aria-pressed',String(S.sound));
+}
+function refreshSound(){
+  save();syncSoundUI();
+  if(!$('#pa').hidden)ptButtons();
+  if(S.tab==='quiz'&&!Q.active)renderQuiz();
 }
 function toggleSound(){
   const playingPA=PT.running;
-  S.sound=!S.sound;save();
+  S.sound=!S.sound;
+  if(S.sound&&S.vol===0)S.vol=.8;
   if(!S.sound){
     PT.audioReady=false;
     if(!playingPA)stop();
     releaseAudio();
-  }else if(playingPA){ptAudioInit();PT.audioCursor=ptBeat();}
-  syncSoundUI();
-  if(!$('#pa').hidden)ptButtons();
-  if(S.tab==='quiz'&&!Q.active)renderQuiz();
-  toast(S.sound?'Ton an':'Lautlos – keine Audioausgabe');
+    $('#soundDiagnostic').textContent='Lautlos – Audio deaktiviert.';
+  }else if(playingPA){
+    ptAudioInit();PT.audioCursor=ptBeat();
+  }else{
+    // Audible confirmation and activation must happen in the same tap.
+    playChord(chordOf(S.key,'T'));
+  }
+  refreshSound();$('#vol').value=S.vol;
+  toast(S.sound?(S.vol===0?'Ton an · Lautstärke 0':'Ton an · '+(S.soundMode==='ambient'?'Mischen':'Normal')):'Lautlos – keine Audioausgabe');
+}
+function setSoundMode(mode){
+  if(!['playback','ambient'].includes(mode)||mode===S.soundMode)return;
+  const playingPA=PT.running;
+  if(!playingPA&&P.id)stop();
+  releaseAudio();S.soundMode=mode;PT.audioReady=false;
+  if(S.sound&&playingPA){ptAudioInit();PT.audioCursor=ptBeat();}
+  refreshSound();
+  $('#soundDiagnostic').textContent='Audioausgabe geändert. Mit Ton testen kannst du sie prüfen.';
+}
+function testSound(){
+  S.sound=true;
+  if(S.vol===0)S.vol=.8;
+  if(A.master)A.master.gain.value=S.vol;
+  refreshSound();$('#vol').value=S.vol;
+  playChord('G');
+  const ctx=A.ctx, status=$('#soundDiagnostic');
+  status.textContent='G-Dur wird gespielt …';
+  setTimeout(()=>{
+    if(!S.sound)return;
+    const message=audioDiagnostic(ctx);
+    status.textContent=message;
+    toast(message);
+  },800);
 }
 function ptMute(){toggleSound();}
 
@@ -2602,7 +2679,8 @@ document.addEventListener('click', e => {
     case 'wheelhome': W=null; persistStudy(); renderWheel(); break;
     case 'resetbest': S.best = {}; save(); renderQuiz(); toast('Quiz-Bestwerte zurückgesetzt.'); break;
     case 'soundtoggle': toggleSound(); break;
-    case 'soundtest': if(!S.sound)break; playChord('G'); setTimeout(() => toast(A.ctx && A.ctx.state === 'running' ? 'Jetzt sollte ein G-Akkord klingen. Wenn nicht: Lautstärke hochdrehen.' : 'Der Ton ist noch blockiert. Tipp noch einmal auf Ton testen.'), 700); break;
+    case 'soundtest': testSound(); break;
+    case 'soundmode': setSoundMode(d.v); break;
     case 'crot': rotateCircle(+d.d); break;
     case 'pa': openPA(d.song, +d.part); break;
     case 'paclose': closePA(); break;

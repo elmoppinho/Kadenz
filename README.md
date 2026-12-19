@@ -51,11 +51,11 @@ Gitarren-App zum Lernen von Tonika, Subdominante und Dominante, mit Beispielsong
 
 Öffne die App einmal mit Internet und warte, bis sie geladen ist. Ab dann hat der Service Worker alle Dateien gespeichert, und Kadenz startet auch im Flugmodus. Der Gitarrenklang wird direkt im Gerät erzeugt und braucht kein Internet. Nur die Links zu den Akkordquellen brauchen eine Verbindung.
 
-Auf dem iPhone spielt die App auch, wenn der Stummschalter an ist. Hörst du nichts, dreh die Lautstärke hoch und tipp in den Einstellungen auf „Ton testen“.
+Im normalen Tonmodus verwendet Kadenz, soweit unterstützt, eine Playback-Audiosession auch bei eingeschaltetem iPhone-Lautlosschalter. Beim Mischen gilt der Lautlosschalter. Hörst du nichts, öffne die Einstellungen und tippe auf „Ton testen“.
 
 ## Updates
 
-Wenn du eine Datei änderst, erhöhe in `sw.js` die Zeile `const VERSION = 'kadenz-v2.1';`, zum Beispiel auf `kadenz-v3`. Beim nächsten Start mit Internet lädt die App die neuen Dateien. Falls du die Änderung nicht gleich siehst, schließ die App einmal ganz und öffne sie neu.
+Wenn du eine Datei änderst, erhöhe in `sw.js` die Zeile `const VERSION = 'kadenz-v2.8';`, zum Beispiel auf `kadenz-v3`. Beim nächsten Start mit Internet lädt die App die neuen Dateien. Falls du die Änderung nicht gleich siehst, schließ die App einmal ganz und öffne sie neu.
 
 ## Lokal testen
 
@@ -107,3 +107,8 @@ Der scrollende Text-/Akkordbereich hat keine Außenpolsterung mehr, die ihn übe
 ### Version 2.7 – globaler Lautlosmodus
 
 Der App-Ton ist bei erstmaliger Verwendung dieser Version ausgeschaltet und lässt sich über das Lautsprechersymbol, die Einstellungen, das Vollbild-Karteikartenquiz oder den Mitspielmodus umschalten. Die Einstellung wird lokal gespeichert. Lautlos öffnet keinen AudioContext und startet keine stummen Medien. Der Mitspielmodus und visuelle Loops laufen unabhängig von Audio weiter. Mix-Quizrunden enthalten lautlos keine Hörfragen; Gehörbildung benötigt eingeschalteten Ton. Im Tonmodus wird, soweit unterstützt, eine Ambient-Audiosession verwendet; der Hardware-Lautlosschalter kann die Klänge deshalb stummschalten. Eine echte Spotify-/iOS-Prüfung steht aus.
+
+
+## Version 2.8 – Audio wieder hörbar
+
+Der globale Lautlosmodus bleibt bestehen: Er erzeugt keine Audiosession und keine Audio-Engine; Text und visuelle Übungen funktionieren ohne Ton. Beim Einschalten über den Lautsprecher ertönt die Tonika als Bestätigung. Der Tontest funktioniert jetzt auch aus dem Lautlosmodus und korrigiert eine auf null stehende interne Lautstärke. Die normale Audioausgabe nutzt nach Möglichkeit `playback` (auch bei iPhone-Lautlosschalter; Spotify kann unterbrochen werden). Optional steht in den Einstellungen „Mischen“ (`ambient`, respektiert den Lautlosschalter) zur Verfügung. Beim Ausschalten bzw. Freigeben der Audio-Engine wird die explizite Session auf auto zurückgesetzt. Der Tontest prüft den Zustand der Audio-Engine, nicht die tatsächliche Ausgabe auf Hardware. Bestehende Lernstände und die Lautlos-Einstellung bleiben erhalten. Cache-Version v2.8.

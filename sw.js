@@ -1,6 +1,6 @@
 /* Kadenz service worker: keeps the app available offline.
    After changing any file, raise VERSION (e.g. kadenz-v2) so phones load the new files. */
-const VERSION = 'kadenz-v2.7';
+const VERSION = 'kadenz-v2.8';
 const FILES = [
   './',
   './index.html',
